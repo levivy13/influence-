@@ -26,7 +26,7 @@ module.exports = {
   // Adresse publique du serveur, utilisée pour les retours de connexion (OAuth).
   // Si une plateforme refuse « localhost », mets ici l'adresse https d'un tunnel.
   BASE_URL: (env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, ''),
-  DRY_RUN: env.DRY_RUN === '1' || env.DRY_RUN === 'true',
+  DRY_RUN: env.DRY_RUN === '1' || env.DRY_RUN === 'true' || process.argv.includes('--dry-run'),
   FFMPEG: env.FFMPEG_PATH || 'ffmpeg',
   FFPROBE: env.FFPROBE_PATH || 'ffprobe',
   FONT_FILE: findFont(),
