@@ -15,7 +15,7 @@ module.exports = {
   authUrl(state) {
     return 'https://www.instagram.com/oauth/authorize?' + form({
       client_id: cfg.instagram.appId, redirect_uri: redirect(), response_type: 'code',
-      scope: 'instagram_business_basic,instagram_business_content_publish', state,
+      scope: 'instagram_business_basic,instagram_business_content_publish,instagram_business_manage_insights', state,
     });
   },
 
@@ -73,5 +73,45 @@ module.exports = {
     let url = '';
     try { url = (await json(await fetch(`${G()}/${pub.id}?` + form({ fields: 'permalink', access_token: acc.accessToken })), 'Lien')).permalink || ''; } catch (e) { /* facultatif */ }
     return { remoteId: pub.id, url };
+  },
+
+  /* Reels récents + statistiques (vues, portée, partages, enregistrements, temps de visionnage moyen). */
+  async fetchVideos(acc, { days = 60 } = {}) {
+    await this.ensureToken(acc);
+    const tk = acc.accessToken;
+    const me = await json(await fetch(`${G()}/me?` + form({ fields: 'user_id,username,followers_count', access_token: tk })), 'Instagram (profil)');
+    const since = Date.now() - days * 864e5;
+    const items = [];
+    let url = `${G()}/me/media?` + form({ fields: 'id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count,media_url,thumbnail_url', limit: 50, access_token: tk });
+    for (let page = 0; page < 3 && url; page++) {
+      const r = await json(await fetch(url), 'Instagram (liste des publications)');
+      items.push(...(r.data || []));
+      if ((r.data || []).some((m) => new Date(m.timestamp).getTime() < since)) break;
+      url = r.paging?.next;
+    }
+    const value = (m) => m?.values?.[0]?.value ?? m?.total_value?.value ?? null;
+    const insights = async (id) => {
+      const ask = async (metrics) => (await json(await fetch(`${G()}/${id}/insights?` + form({ metric: metrics, access_token: tk })), 'Instagram (statistiques)')).data || [];
+      let data;
+      try { data = await ask('views,reach,saved,shares,ig_reels_avg_watch_time'); }
+      catch (e) {
+        // Les noms de statistiques changent selon les versions : on les demande un par un.
+        data = [];
+        for (const m of ['views', 'plays', 'reach', 'saved', 'shares', 'ig_reels_avg_watch_time']) { try { data.push(...(await ask(m))); } catch (err) { /* indisponible */ } }
+      }
+      return Object.fromEntries(data.map((m) => [m.name, value(m)]));
+    };
+    const videos = [];
+    for (const m of items) {
+      if (!(m.media_type === 'VIDEO' || m.media_product_type === 'REELS') || new Date(m.timestamp).getTime() < since) continue;
+      const ins = await insights(m.id).catch(() => ({}));
+      videos.push({
+        remoteId: m.id, url: m.permalink, title: (m.caption || '').split('\n')[0].slice(0, 120), caption: m.caption || '', publishedAt: m.timestamp,
+        views: ins.views ?? ins.plays ?? null, reach: ins.reach ?? null, likes: m.like_count ?? null, comments: m.comments_count ?? null,
+        shares: ins.shares ?? null, saves: ins.saved ?? null, avgWatchSec: ins.ig_reels_avg_watch_time != null ? Math.round(ins.ig_reels_avg_watch_time / 100) / 10 : null,
+        thumbnail: m.thumbnail_url || '', downloadUrl: m.media_url || null,
+      });
+    }
+    return { followers: me.followers_count ?? null, videos };
   },
 };

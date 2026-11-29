@@ -9,6 +9,7 @@ const cfg = require('./config');
 const { db, save, uid, MEDIA_DIR } = require('./store');
 const { planVariant, makeVariant, probe, checkTools } = require('./variants');
 const { captionVariant, fitCaption } = require('./captions');
+const { syncAll, registerPublished, analyzePending, toAppVideo } = require('./sync');
 
 const PLATFORMS = {
   tiktok: require('./platforms/tiktok'),
@@ -87,6 +88,7 @@ async function tick() {
     job.publishedAt = res.manual ? null : new Date().toISOString();
     Object.assign(job, { remoteId: res.remoteId || null, url: res.url || '', note: res.note || '' });
     log(`${P.label} : ${job.status}`, res.url || '');
+    if (job.status === 'publié') registerPublished(job, camp, db.accounts[job.platform]);
   } catch (e) {
     if (e.noAccount) job.status = 'compte non connecté';
     else {
@@ -103,6 +105,11 @@ async function tick() {
 }
 setInterval(() => tick().catch((e) => log(e)), 15e3);
 setInterval(() => processQueue().catch((e) => log(e)), 10e3);
+
+/* Synchro des vidéos publiées et de leurs statistiques : au démarrage puis régulièrement. */
+const SYNC_EVERY_MIN = Math.max(15, Number(process.env.SYNC_EVERY_MIN) || 60);
+setTimeout(() => syncAll(PLATFORMS).catch((e) => log(e)), 20e3);
+setInterval(() => syncAll(PLATFORMS).catch((e) => log(e)), SYNC_EVERY_MIN * 60e3);
 
 /* ---------- application web ---------- */
 const app = express();
@@ -126,10 +133,11 @@ const upload = multer({
 app.get('/api/status', async (req, res) => {
   const tools = await checkTools();
   res.json({
-    dryRun: cfg.DRY_RUN, baseUrl: cfg.BASE_URL, tools,
+    dryRun: cfg.DRY_RUN, baseUrl: cfg.BASE_URL, tools, syncEveryMin: SYNC_EVERY_MIN, videoCount: db.videos.length,
     platforms: Object.values(PLATFORMS).map((p) => ({
       id: p.id, label: p.label, manual: Boolean(p.manual), configured: p.configured(),
       account: db.accounts[p.id] ? { name: db.accounts[p.id].name, connectedAt: db.accounts[p.id].connectedAt } : null,
+      sync: db.syncState[p.id] || null, canSync: Boolean(p.fetchVideos),
       redirectUri: p.manual ? null : `${cfg.BASE_URL}/auth/${p.id}/callback`,
     })),
   });
@@ -156,12 +164,19 @@ app.get('/auth/:platform/callback', async (req, res) => {
     db.accounts[P.id] = { ...acc, connectedAt: new Date().toISOString() };
     db.jobs.filter((j) => j.platform === P.id && j.status === 'compte non connecté').forEach((j) => (j.status = 'prêt'));
     save();
+    syncAll(PLATFORMS).catch((e) => log(e));
     log(`${P.label} connecté : ${acc.name}`);
     res.redirect('/#/auto?connected=' + P.id);
   } catch (e) {
     log('Erreur connexion', P.label, e.message);
     res.redirect('/#/auto?error=' + encodeURIComponent(e.message));
   }
+});
+/* Vidéos publiées (synchronisées + publiées par le serveur), au format de l'appli */
+app.get('/api/videos', (req, res) => res.json(db.videos.map(toAppVideo)));
+app.post('/api/sync', async (req, res) => {
+  const r = await syncAll(PLATFORMS);
+  res.json({ ok: true, ...r, videoCount: db.videos.length });
 });
 app.post('/api/accounts/:platform/disconnect', (req, res) => { delete db.accounts[req.params.platform]; save(); res.json({ ok: true }); });
 
@@ -238,7 +253,11 @@ app.post('/api/jobs/:id/:action', (req, res) => {
   const a = req.params.action;
   if (a === 'retry') { j.status = j.file ? 'prêt' : 'à générer'; j.attempts = 0; j.nextAttemptAt = null; j.error = null; }
   else if (a === 'now') { if (j.status === 'prêt' || j.status === 'compte non connecté') { j.scheduledAt = new Date().toISOString(); j.nextAttemptAt = null; if (j.status !== 'prêt') j.status = 'prêt'; } }
-  else if (a === 'done') { j.status = 'publié'; j.publishedAt = new Date().toISOString(); j.error = null; }
+  else if (a === 'done') {
+    j.status = 'publié'; j.publishedAt = new Date().toISOString(); j.error = null;
+    const camp = db.campaigns.find((c) => c.id === j.campaignId);
+    if (camp && j.file) registerPublished(j, camp, db.accounts[j.platform]);
+  }
   else if (a === 'cancel') { j.status = 'annulé'; }
   else if (a === 'reschedule' && req.body.scheduledAt) { const d = new Date(req.body.scheduledAt); if (!isNaN(d)) j.scheduledAt = d.toISOString(); }
   else return res.status(400).json({ error: 'Action inconnue' });
@@ -255,4 +274,5 @@ app.listen(cfg.PORT, cfg.HOST, async () => {
   if (!t.font) log('⚠ Aucune police trouvée : les accroches ne seront pas écrites sur la vidéo (définis FONT_FILE dans .env).');
   Object.values(PLATFORMS).filter((p) => !p.manual && !p.configured()).forEach((p) => log(`${p.label} : clés manquantes dans server/.env`));
   processQueue();
+  analyzePending();
 });

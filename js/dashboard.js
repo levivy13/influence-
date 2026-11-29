@@ -14,6 +14,7 @@
       const hot = trends.filter((x) => x.s.status === 'émergente' || x.s.status === 'en croissance').sort((a, b) => (b.s.growth || 0) - (a.s.growth || 0)).slice(0, 5);
       const now = Date.now();
       const upcoming = d.schedule.filter((s) => s.status !== 'publié' && new Date(s.datetime).getTime() >= now - 3600e3).sort((a, b) => a.datetime.localeCompare(b.datetime)).slice(0, 5);
+      const recent = diag.filter((x) => x.v.publishedAt).sort((a, b) => b.v.publishedAt.localeCompare(a.v.publishedAt)).slice(0, 4);
       const worst = diag.filter((x) => x.r.score != null).sort((a, b) => a.r.score - b.r.score).slice(0, 3);
 
       // Ce qui revient le plus dans tes meilleurs problèmes
@@ -34,6 +35,15 @@
           <div class="card stat"><div class="label">Engagement moyen</div><div class="value">${A.pct(engagement)}</div></div>
           <div class="card stat"><div class="label">Vidéos d’autres créateurs</div><div class="value">${others.length}</div></div>
         </div>
+
+        ${recent.length ? `<section class="card" style="margin-bottom:16px"><h2>Mes dernières vidéos</h2><div class="list">${recent.map(({ v, r }) => {
+          const top = r.items.find((i) => i.level === 'bad') || r.items.find((i) => i.level === 'warn');
+          return `<a class="item clickable" href="#/videos" data-open="${v.id}" style="text-decoration:none;color:inherit">
+            <span class="score ${A.scoreClass(r.score)}">${r.score ?? '—'}</span>
+            <div class="grow"><div class="title">${A.esc(v.title || 'Sans titre')}</div>
+              <div class="meta"><span>${A.platformLabel(v.platform)}</span><span>${A.dateFR(v.publishedAt, true)}</span><span>${A.fmt(v.views)} vues</span>${v.auto ? '<span class="badge accent">auto</span>' : ''}</div>
+              ${top ? `<div class="meta"><span style="color:var(--${top.level === 'bad' ? 'bad' : 'warn'})">${A.esc(top.title)}</span></div>` : ''}</div></a>`;
+        }).join('')}</div></section>` : ''}
 
         <div class="grid cols-2">
           <section class="card">

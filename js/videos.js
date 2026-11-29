@@ -35,7 +35,7 @@
     A.dialog({
       title: existing ? 'Modifier la vidéo' : 'Ajouter une vidéo',
       wide: true,
-      body: `${A.formHTML(fields, v)}
+      body: `${A.formHTML(fields, { ...v, publishedAt: v.publishedAt && !isNaN(new Date(v.publishedAt)) ? A.localDT(new Date(v.publishedAt)) : "" })}
         <div class="card" style="margin-top:14px;background:var(--surface-2);box-shadow:none">
           <label class="field"><span>Fichier vidéo (facultatif) <small>pour l’analyse technique : format, rythme du montage, luminosité, son. La vidéo reste sur ton appareil.</small></span>
           <input type="file" name="file" accept="video/*"></label>
@@ -90,7 +90,7 @@
             <div class="meta row"><span class="badge ${v.owner === 'moi' ? 'accent' : ''}">${v.owner === 'moi' ? 'Ma vidéo' : 'Autre créateur'}</span>
               <span>${A.platformLabel(v.platform)}</span><span>${A.esc(v.country || '')}</span><span>${A.esc(v.account || '')}</span><span>${A.esc(v.format || '')}</span>
               ${v.url ? `<a href="${A.esc(v.url)}" target="_blank" rel="noopener">Voir la vidéo ↗</a>` : ''}</div>
-            <small>${v.publishedAt ? 'Publiée le ' + A.dateFR(v.publishedAt, true) : ''}</small>
+            <small>${v.publishedAt ? 'Publiée le ' + A.dateFR(v.publishedAt, true) : ''}${v.syncedAt ? ` · statistiques mises à jour automatiquement le ${A.dateFR(v.syncedAt, true)}` : ''}</small>
           </div>
         </div>
         <div class="kv" style="margin-bottom:16px">
@@ -105,6 +105,10 @@
           ${t ? `<div><b>${t.width}×${t.height}</b><span>format</span></div>
           <div><b>${t.cutsPerMin != null ? Math.round(t.cutsPerMin) : '—'}</b><span>changements de plan / min</span></div>` : ''}
         </div>
+        ${v.history && v.history.filter((h) => h.views != null).length > 1 ? `<div class="row" style="margin-bottom:14px"><span class="muted">Évolution des vues</span>${A.spark(v.history.filter((h) => h.views != null).map((h) => h.views), 200, 36)}<small class="muted">${A.fmt(v.history.find((h) => h.views != null).views)} → ${A.fmt(v.views)}</small></div>` : ''}
+        ${v.auto && v.views == null ? '<p class="muted"><small>Vidéo tout juste publiée : ses statistiques arriveront à la prochaine synchronisation automatique.</small></p>' : ''}
+        ${v.auto && v.views != null && v.retention3s == null && v.avgWatchSec == null ? `<p class="muted"><small>${v.platform === 'tiktok' ? 'TikTok ne donne pas la rétention ni le temps de visionnage par API : ajoute-les à la main (bouton Modifier) pour un diagnostic complet.' : 'Rétention et temps de visionnage pas encore disponibles : ils arrivent avec les synchros suivantes.'}</small></p>` : ''}
+        ${v.auto && !v.hookText ? '<p class="muted"><small>Astuce : ajoute l’accroche (bouton Modifier) pour pouvoir comparer tes accroches entre elles.</small></p>' : ''}
         <h3>${v.owner === 'moi' ? 'Pourquoi elle marche ou pas — et quoi changer' : 'Ce qui fait marcher (ou pas) cette vidéo'}</h3>
         ${r.items.length ? `<div class="diag">${r.items.map((i) => `<div class="diag-item ${i.level}"><div class="t">${A.esc(i.title)}</div>${i.detail ? `<div>${A.esc(i.detail)}</div>` : ''}${i.fix ? `<div class="fix">${A.esc(i.fix)}</div>` : ''}</div>`).join('')}</div>`
           : '<p class="muted">Ajoute au moins les vues et les interactions pour obtenir un diagnostic.</p>'}
@@ -134,7 +138,7 @@
         <span class="score ${A.scoreClass(r.score)}">${r.score ?? '—'}</span>
         <div class="grow">
           <div class="title">${A.esc(v.title || 'Sans titre')}</div>
-          <div class="meta"><span>${A.platformLabel(v.platform)}</span><span>${A.esc(v.country || '')}</span>${v.account ? `<span>${A.esc(v.account)}</span>` : ''}<span>${A.fmt(v.views)} vues</span><span>${A.pct(r.metrics.engagement)} eng.</span>${v.tech ? '<span class="badge">fichier analysé</span>' : ''}</div>
+          <div class="meta"><span>${A.platformLabel(v.platform)}</span><span>${A.esc(v.country || '')}</span>${v.account ? `<span>${A.esc(v.account)}</span>` : ''}<span>${A.fmt(v.views)} vues</span><span>${A.pct(r.metrics.engagement)} eng.</span>${v.auto ? '<span class="badge accent">auto</span>' : ''}${v.tech ? '<span class="badge">fichier analysé</span>' : ''}</div>
           ${top ? `<div class="meta"><span style="color:var(--${top.level === 'bad' ? 'bad' : 'warn'})">${A.esc(top.title)}</span></div>` : ''}
         </div>
       </div>`;

@@ -19,6 +19,21 @@ Plus le numéro du repost est élevé, plus les modifications sont fortes. La pr
 > - au moins une semaine entre deux reposts sur la même plateforme ;
 > - pas plus de 2 ou 3 reposts par vidéo.
 
+## Analyse automatique de tes vidéos
+
+Dès qu'un compte est connecté, le serveur récupère toutes les heures **toutes tes vidéos publiées**, même celles postées depuis ton téléphone, avec leurs statistiques. Elles apparaissent dans « Analyse vidéos » avec leur diagnostic, sans rien remplir. Les vidéos publiées par le serveur sont analysées dès leur mise en ligne (format, rythme du montage, luminosité, son), et leurs statistiques suivent à la synchro suivante.
+
+| | Vues, j'aime, commentaires | Partages | Enregistrements | Temps de visionnage | Rétention à 3 s | Analyse du fichier |
+|---|---|---|---|---|---|---|
+| YouTube | ✔ | ✔ | — | ✔ | ✔ | si publiée par le serveur |
+| Instagram | ✔ | ✔ | ✔ | ✔ | — | ✔ (téléchargée automatiquement) |
+| TikTok | ✔ | ✔ | — | — (pas dans l'API) | — (pas dans l'API) | si publiée par le serveur |
+| Snapchat | pas d'API : à ajouter à la main | | | | | |
+
+Les statistiques détaillées de YouTube arrivent avec 1 à 2 jours de décalage. Le diagnostic se complète tout seul au fil des synchros, et l'appli garde l'historique des vues.
+
+Pour profiter de la synchro, ouvre l'appli depuis le serveur (**http://localhost:3000**) et non depuis GitHub Pages. Les données de l'appli sont enregistrées dans le navigateur, séparément pour chaque adresse. Pour récupérer ce que tu as saisi sur GitHub Pages : « Mes données », puis Exporter là-bas et Importer ici.
+
 ## Installation
 
 1. Installe [Node.js](https://nodejs.org) (version 18 ou plus) et **ffmpeg** :
@@ -43,7 +58,7 @@ Chaque plateforme impose de créer une « appli développeur » (gratuite) pour 
 Si une plateforme refuse une adresse en `http://localhost`, crée un tunnel https (par exemple `cloudflared tunnel --url http://localhost:3000`), mets son adresse dans `BASE_URL` et déclare-la.
 
 ### YouTube Shorts — possible
-1. Sur [console.cloud.google.com](https://console.cloud.google.com), crée un projet et active **YouTube Data API v3**.
+1. Sur [console.cloud.google.com](https://console.cloud.google.com), crée un projet et active **YouTube Data API v3** et **YouTube Analytics API**.
 2. Dans « Écran de consentement OAuth », ajoute ton adresse Google comme utilisateur test.
 3. Dans « Identifiants », crée un **ID client OAuth** de type « Application Web » avec l'adresse de retour.
 4. Remplis `YOUTUBE_CLIENT_ID` et `YOUTUBE_CLIENT_SECRET`.
@@ -53,14 +68,14 @@ Si une plateforme refuse une adresse en `http://localhost`, crée un tunnel http
 ### Instagram Reels — possible
 1. Ton compte Instagram doit être **professionnel ou créateur** (Paramètres → Type de compte).
 2. Sur [developers.facebook.com](https://developers.facebook.com), crée une appli, ajoute le produit **Instagram** et choisis « API avec connexion Instagram ».
-3. Ajoute l'adresse de retour, puis ton compte Instagram comme testeur (et accepte l'invitation dans l'appli Instagram).
+3. Ajoute l'adresse de retour et les autorisations `instagram_business_basic`, `instagram_business_content_publish` et `instagram_business_manage_insights`, puis ton compte Instagram comme testeur (et accepte l'invitation dans l'appli Instagram).
 4. Remplis `INSTAGRAM_APP_ID` et `INSTAGRAM_APP_SECRET`.
 
 Limites : Instagram plafonne le nombre de publications par API par 24 h. Pour l'utiliser au-delà de tes propres comptes testeurs, l'appli doit passer la vérification de Meta.
 
 ### TikTok — sous conditions
 1. Sur [developers.tiktok.com](https://developers.tiktok.com), crée une appli et ajoute **Login Kit** et **Content Posting API**, avec la publication directe activée.
-2. Ajoute l'adresse de retour et les autorisations `user.info.basic` et `video.publish`.
+2. Ajoute l'adresse de retour et les autorisations `user.info.basic`, `user.info.stats`, `video.publish` et `video.list`.
 3. Remplis `TIKTOK_CLIENT_KEY` et `TIKTOK_CLIENT_SECRET`.
 
 ⚠ Tant que TikTok n'a pas validé ton appli (audit), **les vidéos sont publiées en privé (« moi uniquement »)**. Demande l'audit dans le portail développeur pour publier en public.

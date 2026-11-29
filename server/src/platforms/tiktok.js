@@ -32,7 +32,7 @@ module.exports = {
 
   authUrl(state) {
     return 'https://www.tiktok.com/v2/auth/authorize/?' + form({
-      client_key: cfg.tiktok.clientKey, scope: 'user.info.basic,video.publish', response_type: 'code', redirect_uri: redirect(), state,
+      client_key: cfg.tiktok.clientKey, scope: 'user.info.basic,user.info.stats,video.publish,video.list', response_type: 'code', redirect_uri: redirect(), state,
     });
   },
 
@@ -94,5 +94,35 @@ module.exports = {
       if (st.status === 'FAILED') throw new Error(`TikTok a refusé la vidéo : ${st.fail_reason || 'raison inconnue'}`);
     }
     return { remoteId: init.publish_id, url: '', note: 'Envoyée, toujours en traitement chez TikTok' };
+  },
+
+  /* Vidéos récentes + statistiques publiques (TikTok ne fournit ni temps de visionnage ni rétention par API). */
+  async fetchVideos(acc, { days = 60 } = {}) {
+    await this.ensureToken(acc);
+    let followers = null;
+    try {
+      const me = await json(await fetch(`${API}/user/info/?fields=follower_count`, { headers: { Authorization: `Bearer ${acc.accessToken}` } }), 'TikTok (profil)');
+      followers = me.data?.user?.follower_count ?? null;
+    } catch (e) { /* autorisation user.info.stats absente */ }
+    const fields = 'id,title,video_description,duration,share_url,create_time,like_count,comment_count,share_count,view_count,cover_image_url';
+    const since = Date.now() / 1000 - days * 86400;
+    const videos = [];
+    let cursor;
+    for (let page = 0; page < 5; page++) {
+      const data = await api(acc, `/video/list/?fields=${fields}`, cursor ? { max_count: 20, cursor } : { max_count: 20 }, 'TikTok (liste des vidéos)');
+      for (const v of data.videos || []) {
+        if (v.create_time < since) continue;
+        videos.push({
+          remoteId: v.id, url: v.share_url || '', title: v.title || (v.video_description || '').split('\n')[0], caption: v.video_description || v.title || '',
+          publishedAt: new Date(v.create_time * 1000).toISOString(), durationSec: v.duration || null,
+          views: v.view_count ?? null, likes: v.like_count ?? null, comments: v.comment_count ?? null, shares: v.share_count ?? null,
+          thumbnail: v.cover_image_url || '',
+        });
+      }
+      const oldest = Math.min(...(data.videos || []).map((v) => v.create_time));
+      if (!data.has_more || oldest < since) break;
+      cursor = data.cursor;
+    }
+    return { followers, videos };
   },
 };

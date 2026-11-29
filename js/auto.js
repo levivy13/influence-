@@ -122,8 +122,17 @@
         ${!st.tools.font ? '<div class="callout" style="margin-bottom:16px">Aucune police trouvée : les accroches ne seront pas écrites sur la vidéo. Indique un fichier .ttf dans <code>FONT_FILE</code> (server/.env).</div>' : ''}
         <div class="grid cols-2">
           <section class="card"><h2>Nouvelle vidéo à publier</h2>${formHTML(st)}</section>
-          <section class="card"><h2>Mes comptes</h2>${accountsHTML(st)}
-            <p class="muted" style="margin-top:12px"><small>Le serveur doit rester allumé pour publier à l’heure prévue. Les publications manquées partent dès qu’il redémarre.</small></p></section>
+          <section class="stack"><div class="card"><h2>Mes comptes</h2>${accountsHTML(st)}
+            <p class="muted" style="margin-top:12px"><small>Le serveur doit rester allumé pour publier à l’heure prévue. Les publications manquées partent dès qu’il redémarre.</small></p></div>
+            <div class="card"><h2>Analyse automatique</h2>
+              <p class="muted">Toutes les ${st.syncEveryMin} min, le serveur récupère les vidéos que tu as publiées (même depuis ton téléphone) et leurs statistiques. Elles apparaissent analysées dans « Analyse vidéos », sans rien remplir.</p>
+              <div class="list" style="margin-bottom:10px">${st.platforms.map((p) => `<div class="item"><div class="grow"><div class="title">${A.esc(p.label)}</div><div class="meta">${
+                !p.canSync ? '<span>pas d’API : ajoute ces vidéos à la main</span>'
+                : !p.account ? '<span>connecte le compte pour activer</span>'
+                : p.sync ? `<span>dernière synchro ${A.dateFR(p.sync.at, true)}</span>${p.sync.count != null ? `<span>${p.sync.count} vidéo${p.sync.count > 1 ? 's' : ''}</span>` : ''}${p.sync.error ? `<span style="color:var(--bad)">${A.esc(p.sync.error)}</span>` : ''}`
+                : '<span>en attente de la première synchro</span>'}</div></div></div>`).join('')}</div>
+              <div class="row"><button class="btn" id="syncnow">Synchroniser maintenant</button><span class="muted" id="syncmsg">${st.videoCount} vidéo${st.videoCount > 1 ? 's' : ''} suivie${st.videoCount > 1 ? 's' : ''}</span></div>
+            </div></section>
         </div>
         <h2 style="margin-top:24px">Campagnes</h2>
         <div id="camps"><p class="muted">Chargement…</p></div>`;
@@ -158,6 +167,16 @@
       refresh();
       timer = setInterval(refresh, 5000);
 
+      el.querySelector('#syncnow').onclick = async (e) => {
+        e.target.disabled = true;
+        el.querySelector('#syncmsg').textContent = 'Synchronisation…';
+        try {
+          const r = await api('/api/sync', { method: 'POST' });
+          await A.pullServerVideos();
+          el.querySelector('#syncmsg').textContent = r.busy ? 'Une synchro est déjà en cours' : `${r.videoCount} vidéos suivies, ${r.added} nouvelle${r.added > 1 ? 's' : ''}`;
+        } catch (err) { el.querySelector('#syncmsg').textContent = err.message; }
+        e.target.disabled = false;
+      };
       el.querySelectorAll('[data-disc]').forEach((b) => (b.onclick = async () => { await api(`/api/accounts/${b.dataset.disc}/disconnect`, { method: 'POST' }); A.rerender(); }));
 
       const form = el.querySelector('#camp');
