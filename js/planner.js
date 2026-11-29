@@ -126,7 +126,7 @@
         ${s.note ? `<div class="meta"><span>${A.esc(s.note)}</span></div>` : ''}</div></div>`;
 
       el.innerHTML = `
-        <div class="page-head"><div><h1>Planning &amp; automatisation</h1><p>Organise tes publications et le recyclage de tes vidéos.</p></div>
+        <div class="page-head"><div><h1>Planning</h1><p>Organise tes publications et le recyclage de tes vidéos.</p></div>
           <div class="row"><button class="btn" id="ics">Exporter vers mon agenda</button><button class="btn primary" id="add">+ Planifier</button></div></div>
 
         <div class="grid cols-2" style="margin-bottom:16px">
@@ -150,7 +150,7 @@
 
         <section class="card" style="margin-top:24px">
           <h2>Publication automatique : ce qui est possible</h2>
-          <p>Cette appli tourne dans ton navigateur : elle prépare, rappelle et organise, mais elle ne peut pas publier à ta place. Pour une publication 100 % automatique, il faut un petit serveur relié aux API officielles :</p>
+          <p>Ce planning sert d’aide-mémoire. Pour publier automatiquement, avec une variante différente à chaque fois, utilise la page <a href="#/auto">Publication auto</a> (avec le serveur du dossier <code>server/</code>). Ce que permet chaque plateforme :</p>
           <div class="table-wrap"><table><thead><tr><th>Plateforme</th><th>Publication auto</th><th>Conditions</th></tr></thead><tbody>
             <tr><td>YouTube Shorts</td><td><span class="badge good">possible</span></td><td>YouTube Data API (envoi de vidéos), compte Google, projet Google Cloud.</td></tr>
             <tr><td>Instagram Reels</td><td><span class="badge good">possible</span></td><td>API Instagram (Graph API), compte professionnel ou créateur relié à une page Facebook, appli Meta validée.</td></tr>
