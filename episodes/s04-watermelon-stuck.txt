@@ -1,0 +1,19 @@
+@title: Watermelon Got STUCK in the Door! 🍉🚪 Count With Us!
+@format: short
+@hook: He is STUCK!
+@description: Wally is stuck in the bakery door. Count to five and help pull him out! A silly counting story.
+@tags: counting for kids, count to 5, watermelon, funny kids cartoon, juicy town tales
+@thumb: HE'S STUCK! | wally ollie | scared surprised | door
+== town | wally ollie nano | funny
+wally(scared,shake): Help! I'm stuck in the door! {show door x=.17 y=.05 size=2.6; sfx boing}
+ollie(scared): Oh dear, oh dear! What do we do?
+nano(joy): I know! We tickle him! {act wally=shake; mood wally=joy; sfx giggle}
+wally(joy): Hee hee hee! Stop! Still stuck!
+ollie(happy): Let's all pull together. Count with me!
+ollie(happy): Ready? {count 5 glowing-star; mood all=happy}
+nano(angry): Pull! {act all=shake; sfx drumroll; pause .7}
+wally(joy,spin): I'm free! {hide all; sfx boing tada; confetti; mood all=joy; wide}
+ollie(love): Teamwork did it!
+wally(happy): Thank you, friends! Now, who wants a bun?
+nano(surprised): Um. Wally? Look at the door. {mood all=surprised; sfx oops; show bagel x=.5 size=1.1}
+wally(scared): Oh no. Not again! {act wally=shake; mood all=joy; act nano=jump; big NOT AGAIN!; sfx giggle; pause .5}

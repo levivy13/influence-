@@ -1,0 +1,176 @@
+@title: Who Took the GIANT Birthday Cake? 🎂 Fruit Detective Story for Kids
+@card: Who Took the Giant Birthday Cake?
+@format: long
+@description: It is Granny Plum's birthday and the giant cake is gone! Join Detective Berry and her friends, follow the clues, count the crumbs and solve the mystery. A warm, funny story about asking before blaming.
+@tags: kids story, stories for kids, fruit story, detective story for kids, birthday cake, counting for kids, cartoon for kids, moral story, juicy town tales
+@thumb: WHO TOOK IT?! | berry nano | surprised scared | birthday-cake
+== kitchen | nano berry ollie | happy | title
+berry(joy): Ta-da! The biggest birthday cake in the whole wide world! {show birthday-cake x=.5 y=.0 size=3; sfx tada; wide}
+ollie(happy): Granny Plum is going to love it!
+nano(love): It smells so good. Can I lick it? Just a tiny lick?
+berry(happy): No, Nano! Not until the party.
+nano(sad): Not even the corner?
+ollie(normal): Cakes don't have corners, Nano. It's round.
+berry(happy): Come on! Let's go and get the balloons. {exit berry nano ollie}
+-: So the three friends ran outside. The kitchen was quiet. {wide; pause .6}
+-: And then, somebody opened the door. {sfx drumroll; wide; pause .5}
+-: Whoosh! {hide all; sfx whoosh; wide; pause .6}
+berry(surprised): We're back! Wait. Where is the cake? {enter berry nano ollie; mood nano=surprised ollie=surprised; sfx oops}
+nano(scared): The cake is gone! {act all=shake; mood all=scared; big THE CAKE IS GONE!; sfx thud}
+== town | berry nano ollie | happy
+-: This is Juicy Town. It's a happy little place, where fruits and vegetables live side by side. {wide; act all=wave}
+-: Berry is brave. {act berry=jump; big BERRY; sfx pop}
+-: Nano is silly. {act nano=spin; big NANO; sfx boing}
+-: And Ollie worries about everything. {mood ollie=scared; big OLLIE; sfx pop}
+ollie(scared): Granny's party starts at sunset! What if we never find the cake? What if she cries? What if I cry?
+nano(normal): You're already crying, Ollie.
+ollie(sad): I'm just very juicy!
+berry(happy): Don't worry. Every mystery has clues. And I'm Detective Berry! {show magnifying-glass-tilted-left by=berry; sfx magic; act berry=jump}
+nano(joy): And I'm Detective Nano! What does a detective do?
+berry(normal): A detective looks. A detective listens. And a detective asks questions.
+nano(happy): I have a question! When is lunch?
+berry(normal): A question about the cake, Nano.
+nano(normal): When is cake?
+ollie(joy): Hee hee!
+berry(happy): Let's go! Will you help us look for clues too? {pause 1.4; act all=jump; mood all=joy}
+== kitchen | berry nano ollie | mystery
+berry(normal): First, we look. Do you see anything on the floor? {pause 1.5}
+ollie(surprised): Crumbs! I see crumbs! {show cookie x=.36 y=-.04 size=.4; show cookie x=.36 size=.4; sfx sparkle}
+berry(happy): Good looking, Ollie! Let's count the crumbs together.
+berry(happy): Ready? Count with me! {count 7 cookie; mood all=happy}
+nano(joy): Seven crumbs! {act nano=jump; sfx tada}
+berry(normal): And look. The crumbs go out of the door, and down the road.
+nano(surprised): The cake grew legs and walked away!
+ollie(scared): Can cakes do that?
+berry(happy): No, Ollie. Cakes can't walk. Somebody carried it.
+nano(normal): Somebody strong.
+ollie(normal): Somebody big.
+nano(surprised): Somebody who loves food! {sfx ding}
+ollie(surprised): Are you thinking what I'm thinking?
+nano(happy): I'm thinking about lunch.
+berry(normal): Let's follow the crumbs! {sfx whoosh; exit berry nano ollie}
+== farm | wally nano berry | adventure
+-: The crumbs led all the way to the farm, where big Wally Watermelon was lying in the sun. {act wally=faint; mood wally=sleepy; wide}
+nano(angry): Aha! Wally! You ate the cake! {act wally=stand; mood wally=surprised; sfx thud}
+wally(surprised): Cake? What cake?
+nano(angry): The giant cake! You're big, and you love food, and you have a very round tummy!
+wally(sad): I'm a watermelon. I'm supposed to be round.
+berry(sad): Nano, that wasn't kind. We didn't even ask him.
+nano(normal): Oh. But who else could it be?
+berry(happy): A detective asks questions. Wally, where were you this morning?
+wally(normal): I was here, watering the sunflowers. Look. They're all wet! {show sunflower x=.38 size=1; show sunflower x=.62 size=1; show droplet x=.62 y=.28 size=.4; sfx splash}
+berry(happy): One, two flowers, and both of them are wet. So Wally is telling the truth!
+nano(sad): I'm sorry, Wally. I shouldn't have said that.
+wally(happy): That's okay, little banana. Everybody makes mistakes. {mood nano=happy}
+wally(normal): But you know, I did hear something. Squeak, squeak, squeak. It was going to the forest!
+berry(surprised): A squeaky sound? That's a clue! {sfx ding; big SQUEAK SQUEAK!}
+wally(joy): Can I come too? I'm very good at carrying things!
+berry(joy): Of course you can! The more the merrier! {act all=jump; mood all=joy; sfx tada}
+== forest | wally berry nano ollie | mystery
+-: Deeper and deeper they walked, into the whispering woods. {wide}
+ollie(scared): It's very dark in here. I don't like the dark.
+wally(love): You can hold my hand, Ollie. I'm a little bit scared too.
+ollie(surprised): You? But you're so big!
+wally(happy): Big fruits get scared too. It helps to say it out loud.
+ollie(happy): Oh. I feel better already.
+berry(normal): Shh! Listen. Do you hear that? {sfx boing; pause .8}
+nano(scared): Squeak, squeak! It's a monster! A squeaky monster! {act nano=shake; mood ollie=scared wally=scared}
+berry(normal): Let's look closer. What do you think it is? Is it a monster? Or is it a mouse? {pause 1.5}
+-: And out from behind the mushroom came... {sfx drumroll; pause .6; wide}
+wally(joy): A tiny mouse! {show mouse-face x=.5 y=.42 size=1.1; sfx tada; mood all=joy}
+nano(joy): Aww. Hello, little mouse! Did you take our giant cake?
+berry(happy): Nano, look how small he is. The cake is a hundred times bigger than him!
+nano(normal): Oh yeah. Good point.
+ollie(surprised): Wait! The mouse is pointing at something. Tracks on the ground! {hide all; show wheel x=.5 y=.35 size=.9; sfx ding}
+berry(surprised): Wheels! Squeaky wheels! Somebody put our cake on a cart! {show shopping-cart x=.5 y=.35 size=1.2; hide wheel; sfx sparkle}
+wally(surprised): Who has a cart in Juicy Town?
+ollie(scared): Only one vegetable has a cart. {sfx drumroll}
+-: Everyone gulped. They all knew who it was. {mood all=scared; wide}
+nano(scared): Grumpy old Broc! {act all=shake; big GRUMPY BROC!; sfx thud}
+== meadow | nano berry ollie | funny
+nano(angry): I knew it! Broc never smiles! He never plays! He must be the cake thief!
+berry(normal): Hmm. What did we learn with Wally?
+ollie(normal): Look first. Ask first. Then decide.
+berry(joy): That's right! Let's say it together. Look first! {big LOOK FIRST!; sfx pop; pause .9}
+ollie(joy): Ask first! {big ASK FIRST!; sfx pop; pause .9}
+nano(happy): Then decide! {big THEN DECIDE!; sfx pop; pause .9}
+berry(happy): Good job, detectives! What colour is Broc? Do you remember? {pause 1.5}
+nano(joy): Green! Broc is green! Like grass, and frogs, and my socks! {show frog x=.38 y=.4 size=.8; show socks x=.62 y=.4 size=.8; sfx sparkle}
+ollie(normal): You don't have green socks, Nano.
+nano(normal): They weren't always green. {sfx giggle; mood ollie=surprised berry=joy}
+berry(joy): Let's go to Broc's house! {hide all; exit nano berry ollie; sfx whoosh}
+== town | broc berry nano ollie | mystery
+-: Knock, knock, knock. {sfx thud; wide; mood berry=normal nano=scared ollie=scared}
+broc(angry): What do you want? I'm very busy.
+nano(scared): Give us back the, I mean. Um. Hello, Mister Broc.
+berry(happy): Hello, Broc! May we ask you a question?
+broc(surprised): A question? Nobody ever asks me questions. They just run away.
+berry(normal): Did you see our giant birthday cake?
+broc(sad): Oh. The cake. Yes. I took it.
+nano(surprised): He took it! He said it! He took the cake! {act nano=jump; mood all=surprised; sfx oops}
+berry(normal): Wait, Nano. A detective listens. Broc, why did you take it?
+broc(sad): I walked past the kitchen this morning. The sun was shining right on the cake. And it was starting to melt! {show sun x=.5 y=.5 size=1; sfx oops}
+ollie(surprised): Melt?
+broc(normal): The cream was sliding. The cherries were falling. Plop. Plop. Plop! {hide all; show cherries x=.5 y=.45 size=.9; sfx thud}
+broc(normal): I called and called, but nobody was there. So I put it on my cart, and I took it to my nice cold cave. {hide all; show snowflake x=.5 y=.45 size=1; sfx magic}
+berry(surprised): You didn't steal the cake. You saved the cake! {sfx tada; mood nano=surprised ollie=joy}
+broc(sad): I left you a note. But I think the wind took it.
+nano(sad): I called you a thief. I'm so sorry, Broc.
+broc(normal): It's all right. My face just looks like this.
+ollie(joy): Hee hee! I like your face!
+broc(happy): You do? Nobody ever said that before. {sfx sparkle}
+== cave | nano broc berry | happy
+broc(happy): Here it is. Safe and cold. {show birthday-cake x=.5 y=.0 size=3; sfx tada; wide}
+nano(love): Oh, cake. Beautiful cake. I missed you so much.
+berry(surprised): And it looks even better than before! Broc, did you fix it?
+broc(normal): I may have added a few strawberries. No offence.
+berry(joy): None taken! {sfx giggle}
+broc(normal): It needs candles. But I don't know how many.
+berry(happy): Let's put eight candles on top. Count with us! {hide birthday-cake; count 8 candle; mood all=happy}
+nano(joy): Eight candles! Perfect! {act all=jump; mood all=joy; sfx tada}
+berry(happy): Broc, will you come to the party?
+broc(surprised): Me? At a party? With people?
+nano(love): We saved you a seat. Right next to me.
+broc(love): I would like that very much.
+berry(scared): Oh no! The sun is setting! We have to hurry! {act all=shake; mood nano=scared broc=scared; sfx drumroll}
+== sunset | wally berry broc nano | adventure
+-: Wally pulled the cart. Broc held the cake. And everybody ran! {show birthday-cake x=.5 y=.42 size=1.5; act all=jump; wide; sfx whoosh}
+nano(scared): Careful! It's wobbling! It's wobbling to the left! {act all=shake; mood all=scared}
+wally(scared): Now it's wobbling to the right! {act all=shake; sfx boing}
+broc(angry): Hold it steady, team! Slow feet. Soft hands. Deep breath. {act all=stand}
+berry(happy): Take a deep breath with us. Breathe in. {pause 1.6}
+berry(happy): And breathe out. {pause 1.6; mood all=happy}
+nano(happy): Oh, that feels nice. My peel is all relaxed.
+wally(joy): We made it! There's Granny's house! {sfx tada; act all=jump; mood all=joy}
+== town | nano granny broc berry | happy
+-: Everyone hid behind the bushes. Granny Plum opened her door. {wide}
+granny(sad): It's so quiet today. I think everybody forgot my birthday.
+berry(joy): Surprise! Happy birthday, Granny! {show birthday-cake x=.5 y=.4 size=1.7; big HAPPY BIRTHDAY!; confetti; sfx tada; act all=jump; mood all=joy}
+granny(love): Oh, my little sweethearts! What a beautiful cake!
+nano(joy): It got lost, and I thought it was Wally, and then a mouse, and then Broc, but Broc is a hero!
+granny(surprised): A hero? Our Broc?
+broc(normal): It was nothing. Just a bit of melting.
+granny(love): Come here and let me hug you, dear.
+broc(love): Oh. This is what a hug feels like. {sfx magic}
+berry(happy): Today we learned something important. Never blame a friend before you ask.
+granny(joy): That is the best birthday present of all. Now, who wants to dance? {act all=jump; mood all=joy}
+== stage | nano berry granny broc | party | song
+berry(joy): Look, look, look with your eyes! {act all=dance; mood all=joy; wide; confetti}
+nano(joy): Every day is a big surprise! {act all=dance; wide}
+granny(joy): Ask, ask, ask with a smile! {act all=dance; wide; confetti}
+broc(joy): Sit with a friend for a little while! {act all=dance; wide}
+berry(joy): Don't say, it was you! {act all=dance; mood all=joy; wide}
+nano(joy): Until you know that it's true! {act all=dance; wide}
+granny(joy): Look, and listen, and ask! {act all=dance; wide; confetti}
+broc(joy): Being a friend is an easy task! {act all=dance; wide}
+berry(joy): Hey! Hey! Everybody jump! {act all=jump; big JUMP!; wide; confetti}
+nano(joy): Hey! Hey! Everybody clap! {act all=dance; big CLAP!; wide; confetti}
+== night | broc nano berry | calm
+-: That night, the stars came out over Juicy Town. {wide; mood all=happy}
+nano(sleepy): Broc? Will you play with us tomorrow?
+broc(happy): Tomorrow. And the day after. And the day after that.
+berry(love): Good night, detectives. And good night to you, too. Thank you for helping us solve the mystery.
+nano(surprised): Wait. One last question.
+berry(normal): Yes, Nano?
+nano(joy): Is there any cake left? {show shortcake by=nano; sfx giggle; mood all=joy}
+-: The end. See you next time, in Juicy Town! {big THE END; act all=wave; wide; sfx sparkle; pause 2}

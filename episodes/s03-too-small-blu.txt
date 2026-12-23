@@ -1,0 +1,21 @@
+@title: "You're Too Small!" They Laughed... Then Blu Did THIS 🫐
+@format: short
+@hook: They said she's too small!
+@description: Everyone says Blu is too small to help. Then a key falls in a very tiny place. Small can be mighty!
+@tags: kids story, blueberry, small but mighty, confidence for kids, juicy town tales
+@thumb: TOO SMALL?! | blu wally | sad surprised | key
+== town | wally blu mayor | adventure
+mayor(scared): Help! The town hall key fell down a hole! {show hole x=.67 y=-.06 size=.9; sfx oops; mood all=scared}
+blu(happy,jump): I can help!
+wally(normal): Sorry, Blu. You're too small.
+blu(sad): Oh. Okay.
+wally(angry): I will get it! Heave! Ho! {act wally=shake; sfx thud}
+wally(sad): My hand is too big.
+mayor(sad): My leaves are too pointy!
+blu(normal): Excuse me. My hands are tiny.
+blu(happy,spin): Tiny berry, go! {sfx whoosh; wide}
+wally(scared): Blu? Are you okay? {pause .5}
+blu(joy): I got it! {show key by=blu; sfx tada; mood wally=surprised mayor=surprised}
+mayor(joy,jump): You saved the whole town!
+wally(love): You're not too small, Blu. You're just right.
+blu(joy): Small is my superpower! {confetti; act all=dance; mood all=joy; big SMALL BUT MIGHTY!; pause .6}

@@ -1,0 +1,22 @@
+@title: Nobody Picked Broccoli... Until THIS Happened 🥦💔
+@format: short
+@hook: Nobody picked him...
+@description: Broc is always picked last. Then the ball gets stuck in a tree, and everything changes. A tiny story about including everyone.
+@tags: kids story, fruit story, broccoli, kindness for kids, juicy town tales, cartoon for kids
+@thumb: NOBODY PICKED HIM | broc berry | sad surprised | soccer-ball
+== meadow | broc berry nano | sad
+berry(happy): I pick Nano! {show soccer-ball x=.5 size=.7; mood broc=sad; sfx pop}
+nano(joy,jump): Yay! Let's play!
+broc(sad): Nobody ever picks me.
+nano(happy,spin): Super banana kick! {hide all; sfx boing}
+berry(scared): Oh no! It's stuck in the tree! {show deciduous-tree x=.5 y=-.02 size=4.6; show soccer-ball x=.5 y=.6 size=.7; sfx oops; mood nano=scared}
+nano(sad): It's too high. Game over.
+broc(normal): Um. I can reach it.
+broc(happy,grow): Tall broccoli power! {sfx magic; wide}
+broc(joy): Got it! {hide soccer-ball; show soccer-ball by=broc; sfx tada; mood berry=surprised nano=surprised}
+berry(love): Broc, that was amazing! Why didn't you tell us?
+broc(sad,stand): Nobody asked me.
+nano(sad): We're sorry, Broc. We should have asked.
+berry(joy,jump): New rule! Everybody plays! {confetti; act all=jump; mood all=joy; sfx tada; wide}
+broc(love): Best day ever.
+-: Who will you ask to play today? {big EVERYBODY PLAYS!; act all=dance; mood all=joy; pause .6}

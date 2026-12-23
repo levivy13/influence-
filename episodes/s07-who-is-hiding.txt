@@ -1,0 +1,17 @@
+@title: Can You Guess Who Is Hiding? 🤔 The Last One Is a Surprise!
+@format: short
+@hook: Guess who's hiding!
+@description: Three animals are hiding. Listen to the clues and shout your answer! A guessing game with Blu and Mayor Pine.
+@tags: guessing game for kids, animal quiz, learn animals, juicy town tales
+@thumb: WHO'S HIDING? | blu mayor | surprised joy | red-question-mark
+== forest | blu mayor | mystery
+mayor(joy): Guess who's hiding! Clue one. I say, hoo hoo! {show red-question-mark x=.5 y=.45 size=1.1; sfx drumroll}
+blu(normal): Hmm. Who says hoo hoo? {pause 1.6}
+blu(joy,jump): An owl! {hide all; show owl x=.5 y=.4 size=1.5; sfx tada}
+mayor(happy): Yes! Clue two. I am slow, and I carry my house! {hide all; show red-question-mark x=.5 y=.45 size=1.1; sfx drumroll; pause 1.6}
+blu(joy): A turtle! {hide all; show turtle x=.5 y=.4 size=1.5; sfx tada}
+mayor(joy): Super! Last clue. I'm tiny, I'm round, and I'm blue! {hide all; show red-question-mark x=.5 y=.45 size=1.1; sfx drumroll; pause 1.6}
+blu(normal): A blue ball? A blue bird? I don't know!
+mayor(love): Blu. It's you! {hide all; show mirror x=.5 y=.4 size=1.3; sfx tada; mood blu=surprised}
+blu(joy,spin): Me? I was hiding from myself! {confetti; act mayor=dance; sfx giggle; wide}
+-: How many did you get? {big DID YOU WIN?; act all=dance; mood all=joy; pause .6}

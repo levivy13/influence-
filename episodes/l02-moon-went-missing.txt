@@ -1,0 +1,154 @@
+@title: The Night the MOON Disappeared 🌙 Bedtime Adventure Story for Kids
+@card: The Night the Moon Disappeared
+@format: long
+@description: The moon is gone and little Blu cannot sleep! Travel with the fruit friends over the hills, under the sea and up to space to find it. A cozy bedtime adventure about being brave when you feel small.
+@tags: bedtime story, stories for kids, moon story, fruit story, space for kids, shapes and colors, cartoon for kids, sleep story, juicy town tales
+@thumb: THE MOON IS GONE! | blu ollie | scared surprised | crescent-moon
+== bedroom | blu granny | calm | title
+granny(happy): Teeth brushed. Teddy tucked in. Time to sleep, little Blu.
+blu(happy): First I have to say good night to the moon. I do it every night.
+granny(love): Of course, dear. Go and look out of the window.
+blu(normal): Good night, mister... {pause .5}
+blu(scared): Granny! The moon isn't there! {sfx oops; mood granny=surprised; act blu=jump}
+granny(surprised): Not there? Goodness me!
+blu(scared): Somebody took the moon! {act blu=shake; big THE MOON IS GONE!; sfx thud}
+== night | blu nano ollie | mystery
+-: Blu put on her tiny slippers and ran to wake up her friends. {wide; enter blu; mood nano=sleepy ollie=sleepy}
+blu(scared): Wake up! Wake up! It's an emergency!
+nano(sleepy): Five more minutes. I'm dreaming about pancakes.
+blu(sad): The moon is missing!
+nano(surprised): Missing? Did anybody check under the bed? {mood ollie=scared; sfx boing}
+ollie(scared): The moon doesn't fit under a bed, Nano!
+nano(normal): It would fit under Wally's bed.
+blu(sad): I can't sleep without saying good night. And what if the moon is lost? What if it's all alone?
+ollie(love): Then we'll help you find it. Even if my knees are shaking.
+nano(joy): Moon team, go! {act all=jump; mood all=joy; big MOON TEAM!; sfx tada}
+blu(happy): Will you be in our moon team too? {pause 1.4}
+blu(joy): Hooray! Let's go!
+nano(normal): Wait. What does the moon look like? So I know when I see it.
+ollie(happy): Sometimes it's round, like a ball. {show full-moon x=.5 y=.42 size=1.1; sfx pop}
+blu(happy): And sometimes it's thin, like a smile. {hide all; show crescent-moon x=.5 y=.42 size=1.1; sfx pop}
+nano(happy): Hey! It looks like a banana! It looks like me! {act nano=spin; sfx giggle; mood all=joy}
+== forest | blu nano ollie | mystery
+-: First, they went to the forest. It was full of night-time sounds. {wide}
+ollie(scared): What was that noise? {sfx boing; mood blu=scared nano=scared}
+blu(scared): I don't know. Let's listen. Hoo hoo! Who says hoo hoo? {pause 1.6}
+nano(joy): An owl! {show owl x=.5 y=.42 size=1.3; sfx tada; mood all=happy}
+blu(happy): Hello, Owl! Have you seen the moon? It's round, and bright, and very kind.
+-: The owl shook her head. But she pointed her wing at a tree full of little lights. {wide}
+ollie(surprised): Fireflies! They look like tiny moons! {hide all; show glowing-star x=.4 y=.45 size=.5; show glowing-star x=.5 y=.52 size=.5; show glowing-star x=.6 y=.45 size=.5; sfx sparkle}
+blu(happy): Let's count the little lights. Maybe one of them saw the moon! {hide all}
+blu(happy): Count with me! {count 6 glowing-star; mood all=happy}
+nano(joy): Six shiny friends! {act nano=jump}
+blu(normal): Little lights, have you seen the moon?
+-: The lights danced, and danced, and made a shape in the sky. It was an arrow! {show right-arrow x=.5 y=.42 size=1; sfx magic; wide}
+nano(surprised): It's pointing to the sea!
+ollie(scared): The sea? But the sea is so big. And so wet.
+blu(happy): You're brave, Ollie. You're scared, and you're coming anyway. That's what brave means.
+ollie(happy): Is it? Then I'm very, very brave. {sfx sparkle; exit blu nano ollie; hide all}
+== beach | ollie blu nano | adventure
+blu(surprised): Look! Look! There's something bright in the water! {show full-moon x=.5 y=.12 size=.9; sfx ding}
+nano(surprised): The moon fell into the sea!
+ollie(scared): Oh no! The moon can't swim!
+nano(joy): Don't worry, moon! I'm coming! Banana dive! {act nano=jump; sfx splash; exit nano}
+ollie(scared): Nano! You forgot your swimming ring! {act ollie=shake}
+blu(normal): Come on, Ollie. Hold my hand. One big breath.
+blu(happy): Take a big breath with us! Breathe in. {pause 1.5; hide all}
+blu(joy): And jump! {act all=jump; sfx splash; big SPLASH!; pause .4}
+== underwater | nano blu ollie | calm
+nano(joy): Blub blub! Look at me! I'm a banana fish! {act nano=fly; wide}
+ollie(surprised): I'm not scared! It's beautiful down here!
+blu(happy): So many colours! What colour is this fish? {show tropical-fish x=.5 y=.4 size=1.3; sfx pop; pause 1.5}
+ollie(joy): It's yellow! And blue!
+nano(happy): And what about this one? What colour is the crab? {hide all; show crab x=.5 y=.38 size=1.3; sfx pop; pause 1.5}
+blu(joy): Red! The crab is red!
+nano(happy): And who has eight wiggly arms? {hide all; sfx drumroll; pause 1.5}
+ollie(joy): An octopus! Hello, Octopus! {show octopus x=.5 y=.4 size=1.6; sfx tada; mood all=joy}
+blu(happy): Mister Octopus, did the moon fall into the sea?
+-: The octopus giggled. Bubbles went everywhere. Then he pointed up, up, up. {sfx giggle; act all=nod; wide}
+ollie(normal): I understand! That bright thing wasn't the moon. It was a lamp, on a fishing boat! {hide all; show sailboat x=.5 y=.5 size=1.2; sfx ding}
+blu(sad): So the moon isn't here. {mood nano=sad ollie=sad}
+nano(sad): I'm sorry, Blu.
+blu(sad): Maybe we'll never find it. Maybe I'm too small to find something so big.
+ollie(love): Blu, who woke us all up? You did. Who talked to the owl? You did. Who held my hand? You did.
+nano(love): You're the biggest small person I know.
+blu(happy): Thank you, friends. Okay. Moon team doesn't give up! {act all=jump; mood all=joy; sfx tada; hide all}
+== snow | nano wally blu ollie | funny
+-: So they climbed the tallest, snowiest mountain in Juicy Town. {wide; act all=shake}
+nano(scared): It's so cold! I'm a frozen banana! {act nano=shake; sfx boing}
+wally(joy): Hello, friends! Welcome to my snow hill! Who wants a scarf? {show scarf x=.5 y=.42 size=1.2; sfx tada; mood all=happy}
+blu(happy): Wally! We're looking for the moon. Did it roll past here?
+wally(normal): Something round did roll past here. It was white, and big, and very, very cold.
+blu(surprised): That must be the moon! {hide all; mood ollie=surprised nano=surprised; sfx ding}
+wally(happy): I kept it safe for you. Look! {show snowman x=.5 y=.32 size=1.7; sfx magic}
+ollie(joy): Wally! That's not the moon. That's a snowman!
+wally(surprised): Oh! That explains the carrot. {sfx giggle; mood all=joy}
+blu(normal): Which one is round like the moon? Is it the snowball, or the carrot? {hide all; show carrot x=.36 y=.42 size=1; show white-circle x=.64 y=.42 size=.9; pause 1.6}
+nano(joy): The snowball is round! And the carrot is pointy! {act nano=jump; sfx tada}
+wally(love): I hope you find your moon, little Blu. If anybody can do it, you can.
+blu(love): Thank you, Wally. That makes me feel warm, even in the snow. {sfx sparkle}
+== meadow | mayor blu nano ollie | funny
+-: Then they slid all the way down the mountain. And at the bottom,  someone was hammering, and banging, and singing. {sfx thud; wide}
+mayor(joy): La la la! Good evening, little citizens! Why are you all so wet?
+blu(normal): Mayor Pine! We're looking for the moon. It's gone!
+mayor(surprised): Gone? The moon? On my hill? In my town? This is terrible!
+mayor(happy): Luckily, I have just built something. Can you guess what it is? {sfx drumroll}
+mayor(happy): It is tall. It is pointy. And it goes, whoosh! {show red-question-mark x=.5 y=.42 size=1; pause 1.6}
+nano(joy): A rocket! {hide all; show rocket x=.5 y=.42 size=1.9; sfx tada; mood all=surprised}
+mayor(joy): Correct! It is made of teapots, buttons, and a little bit of cheese.
+ollie(scared): Is it safe?
+mayor(happy): Very safe! You must wear a helmet, and a seat belt. Safety first!
+nano(normal): Can I eat the cheese part?
+mayor(surprised): Please do not eat the rocket. {sfx giggle}
+blu(happy): Everybody ready? Let's count down together. Ten is at the start, and one is at the end!
+blu(joy): Ten! Nine! Eight! Seven! Six! {big 10 9 8 7 6; act all=nod; mood all=happy}
+ollie(scared): Five! Four! Three! Two! One! {big 5 4 3 2 1; act all=shake; sfx drumroll}
+mayor(joy): Blast off! {act all=jump; big BLAST OFF!; mood all=joy; sfx whoosh; confetti; hide all; show rocket x=.5 y=.6 size=2.2}
+== space | blu ollie nano | calm
+nano(surprised): I'm floating! My hat is floating! My tummy is floating! {act all=fly; wide}
+ollie(joy): I'm an orange planet! {act all=fly; sfx magic; wide}
+blu(happy): Look how small our town is. It looks just like a little blueberry. {act blu=stand}
+nano(joy): And there are so many shapes up here! What shape is this? {show glowing-star x=.5 y=.45 size=1.2; sfx pop; pause 1.5}
+ollie(joy): A star! It has five points! {act ollie=stand}
+nano(happy): And what shape is this planet? {hide all; show ringed-planet x=.5 y=.45 size=1.5; sfx pop; pause 1.5}
+blu(joy): It's a circle! With a ring around it, like a hula hoop! {act nano=stand}
+blu(surprised): Shh. Wait. Do you hear that? Somebody is snoring. {hide all; sfx boing; pause .6}
+-: Behind a big, fluffy cloud, something was glowing. {show cloud x=.5 y=.38 size=2.2; sfx sparkle; wide}
+blu(normal): Moon? Is that you?
+-: Blu blew on the cloud, very softly. Can you help her blow? {pause 1.6; wide}
+blu(joy): The moon! We found the moon! {hide all; show full-moon-face x=.5 y=.4 size=2.2; sfx tada; confetti; act all=jump; mood all=joy; big THE MOON!}
+-: The moon opened one sleepy eye. And then the other. {wide; pause .5}
+ollie(surprised): It was only sleeping! Under a cloud blanket!
+nano(joy): Even the moon needs a nap!
+blu(love): Mister Moon, I was so worried. I came to say good night.
+-: And the moon smiled. All this way, it said, just for me? {sfx magic; wide}
+-: I am always here, little Blu. Sometimes clouds hide me. But when you can't see me, I can still see you. {wide; mood all=love}
+blu(love): Always?
+-: Always, said the moon. {sfx sparkle; wide}
+== space | nano blu ollie | party | song
+blu(joy): Moon, moon, way up high! {act all=dance; mood all=joy; wide; show full-moon-face x=.5 y=.5 size=1.3}
+nano(joy): You're the night light in the sky! {act all=dance; wide}
+ollie(joy): When the clouds go rolling by! {act all=dance; wide}
+blu(joy): You're still there, and so am I! {act all=dance; wide; confetti}
+nano(joy): Stars, stars, one, two, three! {act all=dance; wide}
+ollie(joy): Shine on you and shine on me! {act all=dance; wide}
+blu(joy): Small is big when you are brave! {act all=dance; wide; confetti}
+nano(joy): Give the moon a great big wave! {act all=wave; big WAVE!; wide; confetti}
+== night | mayor nano blu ollie | calm
+-: The rocket landed softly in the grass. And up above, the moon was shining bright. {wide; show full-moon-face x=.5 y=.55 size=1; mood all=happy}
+mayor(happy): Well done, moon team! And who ate the cheese part?
+nano(normal): Nobody. {sfx oops; pause .5; mood mayor=surprised}
+nano(joy): Okay. It was me. It was delicious! {sfx giggle; mood all=joy}
+ollie(happy): Do you know what? I was scared of the forest. And the sea. And the rocket.
+blu(love): And you did it all anyway.
+ollie(love): Because I was with my friends. {sfx sparkle}
+== bedroom | granny blu | calm
+granny(happy): There you are, my little explorer. Did you find the moon?
+blu(sleepy): Yes, Granny. It was only sleeping under a cloud.
+granny(love): And what did you learn?
+blu(sleepy): Some things are still there, even when you can't see them. Like the moon.
+granny(love): And like my love for you. {sfx magic}
+granny(happy): Shall we say good night to everyone? Good night, Nano. Good night, Ollie. Good night, sleepy octopus, under the sea.
+blu(sleepy): Good night, Granny. Good night, moon. {show crescent-moon x=.5 y=.52 size=.9; sfx sparkle}
+-: And good night to you, too. Close your eyes. Take a slow breath. The moon is watching over you. {wide; pause 1.2}
+-: The end. Sweet dreams, from Juicy Town. {big THE END; wide; pause 2.5; sfx sparkle}

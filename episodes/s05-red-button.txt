@@ -1,0 +1,22 @@
+@title: DON'T Press the Red Button! 🔴😂 (He Pressed It)
+@format: short
+@hook: DON'T press it!
+@description: The sign says do not press. Nano presses. Three times. A silly story about waiting and listening.
+@tags: funny kids video, do not press the button, banana, juicy town tales, cartoon for kids
+@thumb: DON'T PRESS IT! | nano ollie | joy scared | red-circle
+== meadow | nano ollie | funny
+ollie(scared): Nano! Do not press that red button! {show red-circle x=.5 size=1; sfx drumroll}
+nano(normal): I won't. I won't. I will!
+-: Boop! {sfx pop boing; act ollie=grow; mood ollie=surprised nano=surprised; wide}
+ollie(surprised): Why am I so big?
+nano(happy): Let me fix it! Boop! {act ollie=shrink; sfx pop oops; wide}
+ollie(scared): Now I'm tiny!
+nano(scared): One more time! Boop! {act ollie=fly; sfx whoosh; wide}
+ollie(scared): I'm a flying orange!
+nano(sad): I should have listened to you. {sfx oops}
+ollie(normal): Nano. Read the back of the sign.
+nano(surprised): It says, please say sorry. {show placard by=nano; sfx ding}
+nano(sad): I'm sorry, Ollie.
+-: Poof! {act ollie=stand; mood ollie=joy; sfx magic; hide all; wide}
+ollie(love): Thank you, Nano!
+nano(surprised): Ooh! What does this blue button do? {show blue-circle x=.5 size=1; mood ollie=scared; sfx drumroll; big OH NO!; pause .7}

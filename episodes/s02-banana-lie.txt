@@ -1,0 +1,22 @@
+@title: Banana Told One Tiny Lie... and It GREW! 🍌😱
+@format: short
+@hook: One tiny lie...
+@description: Nano ate the last cookie and told one tiny fib. But the fib keeps growing! A funny story about telling the truth.
+@tags: kids story, banana story, telling the truth, funny cartoon, juicy town tales
+@thumb: IT KEEPS GROWING! | nano granny | scared surprised | cookie
+== kitchen | nano granny | funny
+granny(surprised): Who ate my last cookie? {sfx oops}
+nano(scared): Um. It was a bird! {show bird x=.5 y=.45 size=.6; mood granny=normal; sfx pop}
+granny(surprised): A bird? In my kitchen?
+nano(scared): A big bird! Wearing a hat! {hide all; show parrot x=.5 y=.42 size=1.1; show top-hat x=.5 y=.62 size=.6; sfx boing}
+granny(surprised): My goodness! What else?
+nano(scared,shake): It came on an elephant! {show elephant x=.5 y=.02 size=1.9; sfx thud; wide}
+granny(normal): An elephant. In my tiny kitchen.
+nano(scared): And the elephant had a rocket! {show rocket x=.82 y=.5 size=1.1; sfx whoosh; wide}
+granny(normal): Nano. Look at your tummy. {sfx ding}
+nano(surprised): Crumbs! Lots of crumbs! {hide all; show cookie by=nano; sfx oops}
+nano(sad): There was no elephant. I ate the cookie. I'm sorry.
+granny(love): Thank you for telling the truth. That was brave.
+nano(happy): So you're not mad?
+granny(joy): No. But now you help me bake twenty more! {show cookie x=.5 y=.1 size=1.3; sfx tada}
+nano(joy,jump): Best punishment ever! {confetti; act all=dance; mood all=joy; big TELL THE TRUTH!; pause .6}

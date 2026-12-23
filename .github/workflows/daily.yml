@@ -1,0 +1,54 @@
+name: Daily video
+on:
+  schedule:
+    - cron: "17 3 * * *"      # one Short every day
+    - cron: "41 3 * * 3,6"    # one 8+ minute episode on Wednesday and Saturday
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [short, long]
+        default: short
+permissions:
+  contents: write
+concurrency:
+  group: daily-video
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      KIND: ${{ inputs.kind || (github.event.schedule == '41 3 * * 3,6' && 'long') || 'short' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/kokoro-v1.0.onnx
+            .cache/voices-v1.0.bin
+            .cache/noto.json
+          key: models-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - run: python daily.py "$KIND"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-${{ env.KIND }}-${{ github.run_id }}
+          path: out/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Remember what was made
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json episodes
+          git commit -m "Episode of the day" && git pull --rebase && git push

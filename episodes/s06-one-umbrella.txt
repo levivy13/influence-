@@ -1,0 +1,22 @@
+@title: Only ONE Umbrella in the Storm ☔ What He Did Next 😭
+@format: short
+@hook: Only ONE umbrella!
+@description: Grumpy Broc has the only umbrella. Berry has none. What would you do? A sweet story about sharing.
+@tags: sharing for kids, kindness story, rain story, strawberry, broccoli, juicy town tales
+@thumb: ONLY ONE! | berry broc | sad normal | umbrella-with-rain-drops
+== storm | broc berry | sad
+berry(sad): I'm so cold and wet. {show umbrella-with-rain-drops x=.24 y=.42 size=1.7; sfx splash}
+broc(angry): This is my umbrella. Mine.
+berry(sad): That's okay, Broc. You stay dry.
+broc(normal): Hmm. You're not angry?
+berry(happy): No. You're my friend. {sfx sparkle}
+broc(sad): Oh. My tummy feels funny.
+broc(normal): Here. Take it. {hide all; show umbrella-with-rain-drops x=.72 y=.4 size=1.7; sfx whoosh; mood berry=surprised; wide}
+berry(surprised): But now you'll get wet!
+broc(normal): I'm a broccoli. I like water.
+berry(happy): I have a better idea. Scoot over!
+-: Two friends. One umbrella. {hide all; show umbrella-with-rain-drops x=.5 y=.44 size=2.7; mood all=love; sfx magic; wide}
+== meadow | broc berry | happy
+berry(joy,jump): Look! A rainbow! {show rainbow x=.5 y=.42 size=2.6; sfx tada; wide}
+broc(love): Sharing made my tummy feel warm.
+-: What did you share today? {big SHARING IS WARM!; act all=dance; mood all=joy; pause .6}
