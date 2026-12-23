@@ -39,7 +39,7 @@ Write ONE new {kind} episode in EXACTLY the format of the example. Size: {size}
 
 Format rules:
 - Header lines: @title @format @description @tags @thumb (TEXT | two cast ids | two moods | icon){' @hook' if kind == 'short' else ' @card'}
-- Scene: == place | cast ids, 2 to 4 | music | optional song or title.  Places: {', '.join(PLACES)}. Music: {', '.join(MOODS)}
+- Scene: == place | cast ids, 2 to 4 | music | options among: song, title, dark (night-time version of an outdoor place), nomoon.  Places: {', '.join(PLACES)}. Music: {', '.join(MOODS)}
 - Line: id(mood,action): speech {{directives}}   Use - as the id for the narrator. Speech must never contain curly braces.
 - Moods: {', '.join(sorted(script.FACE))}. Actions: {', '.join(sorted(script.ACTS))}
 - Directives, separated by ; : show icon x=0..1 y=0..0.6 size=0.5..2.5 | show icon by=id | hide all | sfx names | count N icon (N up to 10) | pause seconds (max 4) | big TEXT | enter ids | exit ids | mood id=mood | act id=action | wide | confetti

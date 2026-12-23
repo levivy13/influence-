@@ -84,7 +84,8 @@ def parse(txt, eid):
             if q[0] not in PLACES or bad:
                 err.append(f"line {n}: unknown place or character {q[0]} {bad}")
             ep["scenes"].append({"place": q[0], "chars": q[1].split(), "music": q[2] if q[2] in MOODS else "happy",
-                                 "song": "song" in q[3], "title_after": "title" in q[3], "beats": []})
+                                 "song": "song" in q[3], "title_after": "title" in q[3],
+                                 "dark": "dark" in q[3], "nomoon": "nomoon" in q[3], "beats": []})
         else:
             m = re.match(r"^(\w+|-)\s*(?:\(([^)]*)\))?\s*:\s*([^{]*)(?:\{(.*)\})?\s*$", ln)
             if not m or not ep["scenes"]:

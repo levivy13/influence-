@@ -43,7 +43,7 @@ def _house(c, x, y, s, wall, roof):
 
 
 @functools.lru_cache(32)
-def _paint(place, W, H, G):
+def _paint(place, W, H, G, dark=False, nomoon=False):
     s = skia.Surface(int(W), int(H))
     c = s.getCanvas()
     if place in INDOOR:
@@ -64,7 +64,8 @@ def _paint(place, W, H, G):
             c.drawRoundRect(skia.Rect.MakeLTRB(cx - 150, cy - 120, cx + 150, cy + 120), 22, 22, fill("#ffffff"))
             c.drawRoundRect(skia.Rect.MakeLTRB(cx - 132, cy - 102, cx + 132, cy + 102), 14, 14,
                             lin(0, cy - 100, 0, cy + 100, *(("#1b1f5e", "#6b56b8") if place == "bedroom" else ("#7fd4ff", "#e4fbff"))))
-            draw_icon(c, "crescent-moon" if place == "bedroom" else "sun", cx + 50, cy - 40, 80)
+            if not nomoon:
+                draw_icon(c, "crescent-moon" if place == "bedroom" else "sun", cx + 50, cy - 40, 80)
             c.drawLine(cx, cy - 102, cx, cy + 102, stroke("#ffffff", 10))
             c.drawLine(cx - 132, cy, cx + 132, cy, stroke("#ffffff", 10))
         deco = {"kitchen": [("cooking", .1, 330, 190), ("teapot", .9, 330, 170), ("potted-plant", .97, 60, 200), ("basket", .03, 40, 200)],
@@ -78,17 +79,17 @@ def _paint(place, W, H, G):
                 c.drawPath(path(("M", W * fx - 20, 0), ("L", W * fx + 20, 0), ("L", W * fx + 230, G + 60), ("L", W * fx - 230, G + 60), ("Z",)),
                            skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, 0), (0, G)], [col(cl, .5), col(cl, .04)])))
         return s.makeImageSnapshot()
-    a, b = SKY[place]
+    a, b = SKY["night"] if dark and place != "underwater" else SKY[place]
     c.drawPaint(lin(0, 0, 0, G, a, b))
-    if place in ("meadow", "town", "forest", "beach", "farm", "sunset", "candyland"):
+    if place in ("meadow", "town", "forest", "beach", "farm", "sunset", "candyland") and not dark:
         sx, sy = W * .8, H * .13
         c.drawCircle(sx, sy, 330, rad(sx, sy, 330, col("#fff6b0", .8), col("#fff6b0", 0)))
         c.drawCircle(sx, sy, 78, fill("#fff3a0"))
-    if place in ("night", "space", "cave"):
+    if place in ("night", "space", "cave") or dark and place != "underwater":
         for i in range(120):
             if place != "cave":
                 c.drawCircle(rnd(i) * W, rnd(i, 1) * G, 1.5 + 3 * rnd(i, 2), fill("#ffffff", .35 + .6 * rnd(i, 4)))
-        if place == "night":
+        if place == "night" and not nomoon:
             c.drawCircle(W * .8, H * .15, 260, rad(W * .8, H * .15, 260, col("#fff6d0", .5), col("#fff6d0", 0)))
             c.drawCircle(W * .8, H * .15, 80, fill("#fff6d0"))
         if place == "space":
@@ -133,24 +134,24 @@ def _paint(place, W, H, G):
             "space": [("rocket", .95, 330), ("rock", .06, 170)], "town": [("potted-plant", .04, 210), ("mailbox", .96, 210)]}[place]
     for n, fx, sz in deco:
         draw_icon(c, n, W * fx, G - 60 - sz * .4, sz)
-    if place in ("night", "cave"):
-        c.drawPaint(skia.Paint(Color=col("#1b1f5e", .22)))
+    if place in ("night", "cave") or dark:
+        c.drawPaint(skia.Paint(Color=col("#141a5a", .46 if dark else .22)))
     return s.makeImageSnapshot()
 
 
-def draw_place(c, place, W, H, G, t):
+def draw_place(c, place, W, H, G, t, dark=False, nomoon=False):
     if place not in PLACES:
         place = "meadow"
     pad = 60
-    c.drawImageRect(_paint(place, W + 2 * pad, H + 2 * pad, G + pad), skia.Rect.MakeLTRB(-pad, -pad, W + pad, H + pad), SAMP, skia.Paint())
+    c.drawImageRect(_paint(place, W + 2 * pad, H + 2 * pad, G + pad, dark, nomoon), skia.Rect.MakeLTRB(-pad, -pad, W + pad, H + pad), SAMP, skia.Paint())
     if place in ("meadow", "town", "beach", "farm", "snow", "sunset", "candyland", "forest", "storm"):
         for i in range(4):
             x = (rnd(i, 5) * W + t * (12 + 7 * i)) % (W + 500) - 250
             y = H * (.07 + .07 * i)
-            tint = "#8f9cbc" if place == "storm" else "#ffffff"
+            tint = "#8f9cbc" if place == "storm" else "#6f78c4" if dark else "#ffffff"
             for dx, dy, r in ((-60, 8, 40), (0, -12, 58), (62, 8, 42), (20, 14, 44)):
-                c.drawCircle(x + dx, y + dy, r, fill(tint, .8))
-    if place in ("meadow", "forest", "farm"):
+                c.drawCircle(x + dx, y + dy, r, fill(tint, .45 if dark else .8))
+    if place in ("meadow", "forest", "farm") and not dark:
         for i in range(2):
             draw_icon(c, "butterfly", (W * (.2 + .5 * i) + 170 * math.sin(t * .5 + i * 2)), G - 420 + 70 * math.sin(t * 1.3 + i), 62, 12 * math.sin(t * 6))
     if place == "snow":
@@ -165,6 +166,6 @@ def draw_place(c, place, W, H, G, t):
             c.drawCircle(rnd(i) * W + 16 * math.sin(t * 2 + i), H - (rnd(i, 1) * H + t * (50 + 60 * rnd(i, 2))) % H, 5 + 13 * rnd(i, 3), stroke("#ffffff", 3, .6))
         for i in range(3):
             draw_icon(c, "tropical-fish", W + 100 - (rnd(i, 8) * W + t * (50 + 20 * i)) % (W + 200), H * (.2 + .12 * i), 90)
-    if place in ("night", "space"):
+    if place in ("night", "space") or dark and place != "underwater":
         for i in range(14):
             draw_icon(c, "glowing-star", rnd(i, 11) * W, rnd(i, 12) * G * .55, 24 + 14 * math.sin(t * 2 + i))

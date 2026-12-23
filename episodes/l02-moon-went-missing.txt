@@ -4,7 +4,7 @@
 @description: The moon is gone and little Blu cannot sleep! Travel with the fruit friends over the hills, under the sea and up to space to find it. A cozy bedtime adventure about being brave when you feel small.
 @tags: bedtime story, stories for kids, moon story, fruit story, space for kids, shapes and colors, cartoon for kids, sleep story, juicy town tales
 @thumb: THE MOON IS GONE! | blu ollie | scared surprised | crescent-moon
-== bedroom | blu granny | calm | title
+== bedroom | blu granny | calm | title nomoon
 granny(happy): Teeth brushed. Teddy tucked in. Time to sleep, little Blu.
 blu(happy): First I have to say good night to the moon. I do it every night.
 granny(love): Of course, dear. Go and look out of the window.
@@ -12,7 +12,7 @@ blu(normal): Good night, mister... {pause .5}
 blu(scared): Granny! The moon isn't there! {sfx oops; mood granny=surprised; act blu=jump}
 granny(surprised): Not there? Goodness me!
 blu(scared): Somebody took the moon! {act blu=shake; big THE MOON IS GONE!; sfx thud}
-== night | blu nano ollie | mystery
+== night | blu nano ollie | mystery | nomoon
 -: Blu put on her tiny slippers and ran to wake up her friends. {wide; enter blu; mood nano=sleepy ollie=sleepy}
 blu(scared): Wake up! Wake up! It's an emergency!
 nano(sleepy): Five more minutes. I'm dreaming about pancakes.
@@ -29,8 +29,8 @@ nano(normal): Wait. What does the moon look like? So I know when I see it.
 ollie(happy): Sometimes it's round, like a ball. {show full-moon x=.5 y=.42 size=1.1; sfx pop}
 blu(happy): And sometimes it's thin, like a smile. {hide all; show crescent-moon x=.5 y=.42 size=1.1; sfx pop}
 nano(happy): Hey! It looks like a banana! It looks like me! {act nano=spin; sfx giggle; mood all=joy}
-== forest | blu nano ollie | mystery
--: First, they went to the forest. It was full of night-time sounds. {wide}
+== forest | blu nano ollie | mystery | dark
+-: First, they went to the forest. It was dark, and full of night-time sounds. {wide}
 ollie(scared): What was that noise? {sfx boing; mood blu=scared nano=scared}
 blu(scared): I don't know. Let's listen. Hoo hoo! Who says hoo hoo? {pause 1.6}
 nano(joy): An owl! {show owl x=.5 y=.42 size=1.3; sfx tada; mood all=happy}
@@ -46,7 +46,7 @@ nano(surprised): It's pointing to the sea!
 ollie(scared): The sea? But the sea is so big. And so wet.
 blu(happy): You're brave, Ollie. You're scared, and you're coming anyway. That's what brave means.
 ollie(happy): Is it? Then I'm very, very brave. {sfx sparkle; exit blu nano ollie; hide all}
-== beach | ollie blu nano | adventure
+== beach | ollie blu nano | adventure | dark
 blu(surprised): Look! Look! There's something bright in the water! {show full-moon x=.5 y=.12 size=.9; sfx ding}
 nano(surprised): The moon fell into the sea!
 ollie(scared): Oh no! The moon can't swim!
@@ -55,7 +55,7 @@ ollie(scared): Nano! You forgot your swimming ring! {act ollie=shake}
 blu(normal): Come on, Ollie. Hold my hand. One big breath.
 blu(happy): Take a big breath with us! Breathe in. {pause 1.5; hide all}
 blu(joy): And jump! {act all=jump; sfx splash; big SPLASH!; pause .4}
-== underwater | nano blu ollie | calm
+== underwater | nano blu ollie | calm | dark
 nano(joy): Blub blub! Look at me! I'm a banana fish! {act nano=fly; wide}
 ollie(surprised): I'm not scared! It's beautiful down here!
 blu(happy): So many colours! What colour is this fish? {show tropical-fish x=.5 y=.4 size=1.3; sfx pop; pause 1.5}
@@ -73,7 +73,7 @@ blu(sad): Maybe we'll never find it. Maybe I'm too small to find something so bi
 ollie(love): Blu, who woke us all up? You did. Who talked to the owl? You did. Who held my hand? You did.
 nano(love): You're the biggest small person I know.
 blu(happy): Thank you, friends. Okay. Moon team doesn't give up! {act all=jump; mood all=joy; sfx tada; hide all}
-== snow | nano wally blu ollie | funny
+== snow | nano wally blu ollie | funny | dark
 -: So they climbed the tallest, snowiest mountain in Juicy Town. {wide; act all=shake}
 nano(scared): It's so cold! I'm a frozen banana! {act nano=shake; sfx boing}
 wally(joy): Hello, friends! Welcome to my snow hill! Who wants a scarf? {show scarf x=.5 y=.42 size=1.2; sfx tada; mood all=happy}
@@ -87,7 +87,7 @@ blu(normal): Which one is round like the moon? Is it the snowball, or the carrot
 nano(joy): The snowball is round! And the carrot is pointy! {act nano=jump; sfx tada}
 wally(love): I hope you find your moon, little Blu. If anybody can do it, you can.
 blu(love): Thank you, Wally. That makes me feel warm, even in the snow. {sfx sparkle}
-== meadow | mayor blu nano ollie | funny
+== meadow | mayor blu nano ollie | funny | dark
 -: Then they slid all the way down the mountain. And at the bottom,  someone was hammering, and banging, and singing. {sfx thud; wide}
 mayor(joy): La la la! Good evening, little citizens! Why are you all so wet?
 blu(normal): Mayor Pine! We're looking for the moon. It's gone!
@@ -134,7 +134,7 @@ nano(joy): Stars, stars, one, two, three! {act all=dance; wide}
 ollie(joy): Shine on you and shine on me! {act all=dance; wide}
 blu(joy): Small is big when you are brave! {act all=dance; wide; confetti}
 nano(joy): Give the moon a great big wave! {act all=wave; big WAVE!; wide; confetti}
-== night | mayor nano blu ollie | calm
+== night | mayor nano blu ollie | calm | nomoon
 -: The rocket landed softly in the grass. And up above, the moon was shining bright. {wide; show full-moon-face x=.5 y=.55 size=1; mood all=happy}
 mayor(happy): Well done, moon team! And who ate the cheese part?
 nano(normal): Nobody. {sfx oops; pause .5; mood mayor=surprised}
@@ -142,7 +142,7 @@ nano(joy): Okay. It was me. It was delicious! {sfx giggle; mood all=joy}
 ollie(happy): Do you know what? I was scared of the forest. And the sea. And the rocket.
 blu(love): And you did it all anyway.
 ollie(love): Because I was with my friends. {sfx sparkle}
-== bedroom | granny blu | calm
+== bedroom | granny blu | calm | nomoon
 granny(happy): There you are, my little explorer. Did you find the moon?
 blu(sleepy): Yes, Granny. It was only sleeping under a cloud.
 granny(love): And what did you learn?

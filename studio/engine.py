@@ -35,7 +35,7 @@ def build(ep):
     short = ep["format"] == "short"
     t, scenes, clips, fx = 0.0, [], [], []
     for si, sc in enumerate(ep["scenes"]):
-        s = dict(place=sc.get("place", "meadow"), chars=[k for k in sc.get("chars", []) if k in CAST], t0=t, beats=[], music=sc.get("music", "happy"))
+        s = dict(place=sc.get("place", "meadow"), dark=bool(sc.get("dark")), nomoon=bool(sc.get("nomoon")), chars=[k for k in sc.get("chars", []) if k in CAST], t0=t, beats=[], music=sc.get("music", "happy"))
         song = sc.get("song")
         bar = 4 * 60 / 120
         if song:
@@ -190,7 +190,7 @@ def scene_state(s, t, W):
         for k in as_list(b.get("exit")):
             if k in ch:
                 side = -1 if ch[k]["x"] < W / 2 else 1
-                q = ease(dt / 1.1)
+                q = ease((dt - max(0, b["dur"] - 1.1)) / 1.1)  # leave once the line is spoken
                 ch[k]["dx"] = side * q * (W * .5 + 260)
                 ch[k]["walk"] = 1 if q < .98 else 0
         for p in as_list(b.get("hide")):
@@ -323,7 +323,7 @@ def frame(c, tl, t):
     c.translate(W / 2, H / 2)
     c.scale(z, z)
     c.translate(-cx, -cy)
-    draw_place(c, s["place"], W, H, G, t)
+    draw_place(c, s["place"], W, H, G, t, s["dark"], s["nomoon"])
     n = len(ch)
     base = {1: 1.12, 2: 1.06, 3: 1.0, 4: .9}.get(n, .8) * (.95 if not short else (1.12 if n < 3 else .96))
     fr = int(t * FPS)
@@ -455,7 +455,7 @@ def thumbnail(ep, fn):
         c.drawCircle(W / 2, H * .62, 215, rad(W / 2, H * .62, 215, col("#ffffff", .85), col("#ffffff", 0)))
         draw_icon(c, th["icon"], W / 2, H * .64, 340, -6)
     for i, k in enumerate(ks):
-        draw_char(c, k, W * (.18 if i == 0 else .82), H + 95, 1.62 if k != "wally" else 1.25, 1.0 + i, moods[i % len(moods)], .55 if i == 0 else .15,
+        draw_char(c, k, W * (.18 if i == 0 else .82), H + 95, {"wally": 1.25, "nano": 1.42}.get(k, 1.62), 1.0 + i, moods[i % len(moods)], .55 if i == 0 else 0,
                   look=(.8 if i == 0 else -.8, .2), seed=i)
     tx = th.get("text", ep["title"]).upper()
     size = min(158, 158 * W * .92 / font(158).measureText(tx))
