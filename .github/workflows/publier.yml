@@ -1,0 +1,29 @@
+name: Publier une vidéo d'ambiance
+on:
+  schedule:
+    - cron: "10 14 * * 3,5,0"  # mercredi, vendredi, dimanche ; mise en ligne à HEURE (Paris)
+  workflow_dispatch:
+    inputs:
+      heure:
+        description: "Heure de Paris (0-23) ; vide = dès que la vidéo est prête"
+        default: ""
+permissions:
+  contents: read
+concurrency: publication
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -r ambiance/requirements.txt
+      - run: python ambiance/publier.py
+        env:
+          HEURE: ${{ github.event_name == 'schedule' && '18' || inputs.heure }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
