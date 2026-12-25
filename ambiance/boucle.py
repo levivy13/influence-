@@ -49,7 +49,7 @@ def poses(clip, ref, vivant=()):
     poids = np.exp(-d2 / (2 * 32 ** 2)) + .003 * np.exp(-d2 / (2 * 130 ** 2))
     proches = np.argsort(((pts[:, None] - pts[None]) ** 2).sum(-1), axis=1)[:, :12]
     inv, champs, guess = [], [], p0.copy()
-    B, reste, perdu = np.eye(3)[:2], np.zeros_like(pts), np.zeros(len(pts))
+    B, position, perdu = np.eye(3)[:2], pts.copy(), np.zeros(len(pts))
     for im in clip:
         g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
         p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.astype(np.float32), winSize=(31, 31), maxLevel=3,
@@ -61,22 +61,24 @@ def poses(clip, ref, vivant=()):
         A, dedans = cv2.estimateAffinePartial2D(p0[ok], p1[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
         if A is not None and dedans.sum() > 40:
             B = A
-        r = p1[:, 0] - cv2.transform(p0, B)[:, 0]
+        base = cv2.transform(p0, B)[:, 0]
+        r = p1[:, 0] - base
         r[~ok] = np.nan
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             med = np.nanmedian(r[proches], axis=1)
         # écarte étincelles et faux suivis : un point doit s'accorder avec ses voisins et avec l'image d'avant
-        bon = ok & (np.linalg.norm(r - med, axis=1) < 4) & (np.linalg.norm(med - reste, axis=1) < 5 + perdu)
+        bon = ok & (np.linalg.norm(r - med, axis=1) < 4) & (np.linalg.norm(base + med - position, axis=1) < 5 + perdu)
         bon &= np.linalg.norm(med, axis=1) < 40
         q = poids * bon
         champs.append(np.stack([(q * np.where(bon, r[:, c], 0)).sum(-1) / (q.sum(-1) + 1e-5) for c in (0, 1)], -1))
-        reste = np.where(bon[:, None], med, reste)
+        position = np.where(bon[:, None], base + med, position)
         perdu = np.where(bon, 0, perdu + 1)  # plus un point est perdu, plus on tolère d'écart pour le reprendre
-        guess = (cv2.transform(p0, B)[:, 0] + reste)[:, None]
+        guess = position[:, None]
         inv.append(B)
-    lisse = lambda v, s: gaussian_filter1d(np.array(v), s, axis=0, mode="nearest")
-    return lisse(inv, 2.0), lisse(champs, 3.0).astype(np.float32)
+    # même lissage pour les deux : sinon, quand la similitude change d'appui, leur somme fait une secousse
+    lisse = lambda v: gaussian_filter1d(np.array(v), 3.0, axis=0, mode="nearest")
+    return lisse(inv), lisse(champs).astype(np.float32)
 
 
 def charger(travail, ident):
