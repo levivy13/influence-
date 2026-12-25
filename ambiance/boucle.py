@@ -10,6 +10,8 @@ from scipy.ndimage import gaussian_filter1d
 
 DEBUT, FIN, FONDU, IPS = 16, 9, 14, 24  # images figées du départ, images floues de la fin, fondu
 L, H, ZOOM = 1920, 1080, 1.05
+# ciel qui dérive d'un clip à l'autre : on le fige (fractions de l'image : horizon, puis colonne du feu à épargner)
+CIEL_FIXE = {"etoiles": (.36, .40, .66)}
 
 
 def masque_fixe(im):
@@ -18,10 +20,12 @@ def masque_fixe(im):
     return 255 * (1 - cv2.dilate(m, np.ones((15, 15), np.uint8)))
 
 
-def poses(clip, ref):
+def poses(clip, ref, ciel=0.0):
     """Similitude image -> référence pour chaque image, suivie de proche en proche puis lissée."""
     g_ref = cv2.cvtColor(ref, cv2.COLOR_RGB2GRAY)
-    p0 = cv2.goodFeaturesToTrack(g_ref, 1200, .01, 7, mask=masque_fixe(ref))
+    m = masque_fixe(ref)
+    m[:int(ciel * len(m))] = 0  # un ciel qui dérive ne doit pas servir de repère
+    p0 = cv2.goodFeaturesToTrack(g_ref, 1200, .01, 7, mask=m)
     out, prec = [], np.eye(3)
     for im in clip:
         g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
@@ -44,7 +48,7 @@ def charger(travail, ident):
     cadre = np.array([[ech, 0, L / 2 - ech * ref.shape[1] / 2], [0, ech, H / 2 - ech * ref.shape[0] / 2], [0, 0, 1]])
     ps = []
     for c in clips:
-        p = poses(c, ref)
+        p = poses(c, ref, CIEL_FIXE.get(ident, (0,))[0])
         print(ident, "dérive max corrigée (px) :", np.abs(p[:, :, 2]).max().round(1), flush=True)
         ps.append([(cadre @ np.vstack([a, [0, 0, 1]]))[:2] for a in p])
     return clips, ps
@@ -56,6 +60,15 @@ def main(travail, ident, sortie, secondes=60):
     def image(k, i):
         return cv2.warpAffine(clips[k][i], ps[k][i], (L, H), flags=cv2.INTER_LANCZOS4,
                               borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+
+    fige = None
+    if ident in CIEL_FIXE:
+        bas, g, d = CIEL_FIXE[ident]
+        fige = np.zeros((H, L), np.float32)
+        fige[:int(bas * H)] = 1
+        fige[int(.17 * H):, int(g * L):int(d * L)] = 0
+        fige = cv2.GaussianBlur(fige, (0, 0), 28)[..., None]
+        ciel = image(0, 0)
 
     # ordre tiré au sort, jamais deux fois le même clip de suite : la répétition ne se remarque pas
     rng, ordre = random.Random(ident), [0]
@@ -74,6 +87,8 @@ def main(travail, ident, sortie, secondes=60):
             if i >= fin:  # fondu en lumière linéaire
                 a = (i - fin + 1) / (FONDU + 1)
                 im = ((1 - a) * np.maximum(im, 0) ** 2.2 + a * np.maximum(image(s, i - fin), 0) ** 2.2) ** (1 / 2.2)
+            if fige is not None:
+                im = im * (1 - fige) + ciel * fige
             im += .4 * (im - cv2.GaussianBlur(im, (0, 0), 1.6))
             ff.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close()
