@@ -49,7 +49,7 @@ def poses(clip, ref, vivant=()):
     poids = np.exp(-d2 / (2 * 32 ** 2)) + .003 * np.exp(-d2 / (2 * 130 ** 2))
     proches = np.argsort(((pts[:, None] - pts[None]) ** 2).sum(-1), axis=1)[:, :12]
     inv, champs, guess = [], [], p0.copy()
-    B, position, perdu = np.eye(3)[:2], pts.copy(), np.zeros(len(pts))
+    B, position, perdu = np.eye(3)[:2], pts.copy(), np.full(len(pts), 40)  # départ : tout écart est admis
     for im in clip:
         g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
         p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.astype(np.float32), winSize=(31, 31), maxLevel=3,
