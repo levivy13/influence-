@@ -28,7 +28,7 @@ Les images sont calculées hors de GitHub (modèles lourds), puis la boucle est 
 
     python decors.py <sdxl.safetensors> <travail> <graine> <scene>
     python animer.py textes <modeles> <travail>
-    python animer.py clips <modeles> <travail> <scene> <decor.png> <nb_clips>
+    python animer.py clips <modeles> <travail> decors <nb_clips> <scene>...
     python boucle.py <travail> <scene> boucles/<scene>.mp4
 
 Ajoutez ensuite la scène dans `scenes.py` et `videos.json`, et sa miniature dans `miniatures/`.

@@ -1,28 +1,85 @@
-"""Clips -> boucle 1080p sans raccord.  python boucle.py <travail> <scene> <sortie.mp4>"""
-import pathlib, subprocess, sys
+"""Clips -> boucle 1080p stable et sans raccord.  python boucle.py <travail> <scene> <sortie.mp4>
+
+L'IA fait légèrement glisser la caméra : chaque image est recalée sur une pose commune, ce qui permet
+aussi d'enchaîner les clips par un fondu où seules les flammes changent.
+"""
+import pathlib, random, subprocess, sys
 import cv2
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 
-travail, ident, sortie = sys.argv[1:]
-DEBUT, FONDU, IPS = 16, 28, 24  # images figées du départ à jeter ; durée du fondu entre clips
-clips = [np.load(f, mmap_mode="r") for f in sorted(pathlib.Path(travail).glob(f"{ident}_*.npy"),
-                                                   key=lambda f: int(f.stem.rsplit("_", 1)[1]))]
-ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", str(IPS),
-                       "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-maxrate", "6M", "-bufsize", "12M",
-                       "-g", "48", "-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709",
-                       "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", sortie],
-                      stdin=subprocess.PIPE)
-for k, c in enumerate(clips):
-    s = clips[(k + 1) % len(clips)]
-    n = len(c)
-    for i in range(DEBUT + FONDU, n):
-        im = c[i].astype(np.float32)
-        j = i - (n - FONDU)
-        if j >= 0:  # fondu en lumière linéaire : les flammes se croisent sans s'éteindre
-            a = (j + 1) / (FONDU + 1)
-            im = ((1 - a) * im ** 2.2 + a * s[DEBUT + j].astype(np.float32) ** 2.2) ** (1 / 2.2)
-        im = cv2.resize(im[10:694], (1920, 1080), interpolation=cv2.INTER_LANCZOS4)
-        im += .45 * (im - cv2.GaussianBlur(im, (0, 0), 1.6))
-        ff.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
-ff.stdin.close()
-sys.exit(ff.wait())
+DEBUT, FIN, FONDU, IPS = 16, 9, 14, 24  # images figées du départ, images floues de la fin, fondu
+L, H, ZOOM = 1920, 1080, 1.05
+
+
+def masque_fixe(im):
+    """Zones sans flamme : ni très lumineuses, ni proches d'une flamme."""
+    m = (im.max(-1) > 200).astype(np.uint8)
+    return 255 * (1 - cv2.dilate(m, np.ones((15, 15), np.uint8)))
+
+
+def poses(clip, ref):
+    """Similitude image -> référence pour chaque image, suivie de proche en proche puis lissée."""
+    g_ref = cv2.cvtColor(ref, cv2.COLOR_RGB2GRAY)
+    p0 = cv2.goodFeaturesToTrack(g_ref, 1200, .01, 7, mask=masque_fixe(ref))
+    out, prec = [], np.eye(3)
+    for im in clip:
+        g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
+        guess = cv2.perspectiveTransform(p0, np.linalg.inv(prec)).astype(np.float32)
+        p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.copy(), winSize=(31, 31), maxLevel=3,
+                                             flags=cv2.OPTFLOW_USE_INITIAL_FLOW)
+        ok = ok.ravel() == 1
+        A, dedans = cv2.estimateAffinePartial2D(p1[ok], p0[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
+        if A is not None and dedans.sum() > 40:
+            prec = np.vstack([A, [0, 0, 1]])
+        out.append(prec[:2].copy())
+    return gaussian_filter1d(np.array(out), 2.0, axis=0, mode="nearest")
+
+
+def charger(travail, ident):
+    fs = sorted(pathlib.Path(travail).glob(f"{ident}_*.npy"), key=lambda f: int(f.stem.rsplit("_", 1)[1]))
+    clips = [np.load(f)[DEBUT:-FIN] for f in fs]
+    ref = clips[0][len(clips[0]) // 2]
+    ech = L / ref.shape[1] * ZOOM
+    cadre = np.array([[ech, 0, L / 2 - ech * ref.shape[1] / 2], [0, ech, H / 2 - ech * ref.shape[0] / 2], [0, 0, 1]])
+    ps = []
+    for c in clips:
+        p = poses(c, ref)
+        print(ident, "dérive max corrigée (px) :", np.abs(p[:, :, 2]).max().round(1), flush=True)
+        ps.append([(cadre @ np.vstack([a, [0, 0, 1]]))[:2] for a in p])
+    return clips, ps
+
+
+def main(travail, ident, sortie, secondes=60):
+    clips, ps = charger(travail, ident)
+
+    def image(k, i):
+        return cv2.warpAffine(clips[k][i], ps[k][i], (L, H), flags=cv2.INTER_LANCZOS4,
+                              borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+
+    # ordre tiré au sort, jamais deux fois le même clip de suite : la répétition ne se remarque pas
+    rng, ordre = random.Random(ident), [0]
+    total = sum(len(c) - FONDU for c in clips)
+    while sum(len(clips[k]) - FONDU for k in ordre) < max(total, secondes * IPS) or (len(clips) > 1 and ordre[-1] == 0):
+        ordre.append(rng.choice([k for k in range(len(clips)) if k != ordre[-1]] or [0]))
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(IPS),
+                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "5M", "-bufsize", "10M",
+                           "-g", "48", "-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709",
+                           "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", sortie],
+                          stdin=subprocess.PIPE)
+    for n, k in enumerate(ordre):
+        s, fin = ordre[(n + 1) % len(ordre)], len(clips[k]) - FONDU
+        for i in range(FONDU, len(clips[k])):
+            im = image(k, i)
+            if i >= fin:  # fondu en lumière linéaire
+                a = (i - fin + 1) / (FONDU + 1)
+                im = ((1 - a) * np.maximum(im, 0) ** 2.2 + a * np.maximum(image(s, i - fin), 0) ** 2.2) ** (1 / 2.2)
+            im += .4 * (im - cv2.GaussianBlur(im, (0, 0), 1.6))
+            ff.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
+    ff.stdin.close()
+    if ff.wait():
+        sys.exit("échec de l'encodage")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4], *map(int, sys.argv[4:]))
