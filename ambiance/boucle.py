@@ -11,8 +11,8 @@ from scipy.ndimage import gaussian_filter1d
 DEBUT, FIN, FONDU, IPS = 16, 9, 14, 24  # images figées du départ, images floues de la fin, fondu
 L, H = 1920, 1080
 GRILLE = (49, 29)  # finesse de la correction locale
-# bandes horizontales qui bougent vraiment (fractions de la hauteur) : vagues, aurore, reflets
-VIVANT = {"plage": ((0, .32),), "aurore": ((0, .19), (.48, .68)), "lac": ((.47, .68),)}
+# bandes horizontales qui bougent vraiment (fractions de la hauteur) : vagues, aurore
+VIVANT = {"plage": ((0, .32),), "aurore": ((0, .19),)}
 # ciel qui dérive d'un clip à l'autre : on le fige (fractions de l'image : horizon, puis colonne du feu à épargner)
 CIEL_FIXE = {"etoiles": (.36, .40, .66)}
 
@@ -49,7 +49,7 @@ def poses(clip, ref, vivant=()):
     poids = np.exp(-d2 / (2 * 32 ** 2)) + .003 * np.exp(-d2 / (2 * 130 ** 2))
     proches = np.argsort(((pts[:, None] - pts[None]) ** 2).sum(-1), axis=1)[:, :12]
     inv, champs, guess = [], [], p0.copy()
-    B, reste = np.eye(3)[:2], np.zeros_like(pts)
+    B, reste, perdu = np.eye(3)[:2], np.zeros_like(pts), np.zeros(len(pts))
     for im in clip:
         g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
         p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.astype(np.float32), winSize=(31, 31), maxLevel=3,
@@ -67,11 +67,12 @@ def poses(clip, ref, vivant=()):
             warnings.simplefilter("ignore")
             med = np.nanmedian(r[proches], axis=1)
         # écarte étincelles et faux suivis : un point doit s'accorder avec ses voisins et avec l'image d'avant
-        bon = ok & (np.linalg.norm(r - med, axis=1) < 4) & (np.linalg.norm(med - reste, axis=1) < 5)
+        bon = ok & (np.linalg.norm(r - med, axis=1) < 4) & (np.linalg.norm(med - reste, axis=1) < 5 + perdu)
         bon &= np.linalg.norm(med, axis=1) < 40
         q = poids * bon
         champs.append(np.stack([(q * np.where(bon, r[:, c], 0)).sum(-1) / (q.sum(-1) + 1e-5) for c in (0, 1)], -1))
-        reste = np.where(bon[:, None], med, .97 * reste)
+        reste = np.where(bon[:, None], med, reste)
+        perdu = np.where(bon, 0, perdu + 1)  # plus un point est perdu, plus on tolère d'écart pour le reprendre
         guess = (cv2.transform(p0, B)[:, 0] + reste)[:, None]
         inv.append(B)
     lisse = lambda v, s: gaussian_filter1d(np.array(v), s, axis=0, mode="nearest")
@@ -123,11 +124,22 @@ def main(travail, ident, sortie, secondes=60):
     fige = None
     if ident in CIEL_FIXE:
         bas, g, d = CIEL_FIXE[ident]
-        fige = np.zeros((H, L), np.float32)
-        fige[:int(bas * H)] = 1
-        fige[int(.17 * H):, int(g * L):int(d * L)] = 0
-        fige = cv2.GaussianBlur(fige, (0, 0), 28)[..., None]
-        ciel = image(0, 0)
+        zone = np.zeros((H, L), np.float32)
+        zone[:int(bas * H)] = 1
+        zone = cv2.GaussianBlur(zone, (0, 0), 28)
+        colonne = np.zeros((H, L), np.float32)
+        colonne[int(.1 * H):, int(g * L):int(d * L)] = 1
+        colonne = cv2.GaussianBlur(colonne, (0, 0), 28)
+
+        def fige(im):
+            """1 = ciel figé, 0 = image vivante : dans la colonne du feu, les flammes passent devant le ciel."""
+            flamme = np.clip((im[..., 0] - im[..., 2] - 95) / 45, 0, 1) * np.clip((im[..., 0] - 110) / 50, 0, 1)
+            flamme = np.clip(1.3 * cv2.GaussianBlur(cv2.dilate(flamme, np.ones((9, 9))), (0, 0), 5), 0, 1)
+            return (zone * (1 - colonne * flamme))[..., None]
+
+        # image du ciel la moins cachée par les flammes, prise au début d'un clip
+        cache = lambda ki: ((zone[..., None] - fige(image(*ki)))).sum()
+        ciel = image(*min(((k, i) for k in range(len(clips)) for i in range(0, 40, 2)), key=cache))
 
     # ordre tiré au sort, jamais deux fois le même clip de suite : la répétition ne se remarque pas
     rng, ordre = random.Random(ident), [0]
@@ -147,7 +159,8 @@ def main(travail, ident, sortie, secondes=60):
                 a = (i - fin + 1) / (FONDU + 1)
                 im = ((1 - a) * np.maximum(im, 0) ** 2.2 + a * np.maximum(image(s, i - fin), 0) ** 2.2) ** (1 / 2.2)
             if fige is not None:
-                im = im * (1 - fige) + ciel * fige
+                f = fige(im)
+                im = im * (1 - f) + ciel * f
             im += .4 * (im - cv2.GaussianBlur(im, (0, 0), 1.6))
             ff.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close()
