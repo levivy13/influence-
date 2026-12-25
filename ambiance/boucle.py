@@ -1,15 +1,18 @@
 """Clips -> boucle 1080p stable et sans raccord.  python boucle.py <travail> <scene> <sortie.mp4>
 
-L'IA fait légèrement glisser la caméra : chaque image est recalée sur une pose commune, ce qui permet
+L'IA fait légèrement tourner la caméra : chaque image est recalée, zone par zone, sur une pose commune, ce qui permet
 aussi d'enchaîner les clips par un fondu où seules les flammes changent.
 """
-import pathlib, random, subprocess, sys
+import pathlib, random, subprocess, sys, warnings
 import cv2
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
 
 DEBUT, FIN, FONDU, IPS = 16, 9, 14, 24  # images figées du départ, images floues de la fin, fondu
-L, H, ZOOM = 1920, 1080, 1.05
+L, H = 1920, 1080
+GRILLE = (49, 29)  # finesse de la correction locale
+# bandes horizontales qui bougent vraiment (fractions de la hauteur) : vagues, aurore, reflets
+VIVANT = {"plage": ((0, .32),), "aurore": ((0, .19), (.48, .68)), "lac": ((.47, .68),)}
 # ciel qui dérive d'un clip à l'autre : on le fige (fractions de l'image : horizon, puis colonne du feu à épargner)
 CIEL_FIXE = {"etoiles": (.36, .40, .66)}
 
@@ -20,46 +23,102 @@ def masque_fixe(im):
     return 255 * (1 - cv2.dilate(m, np.ones((15, 15), np.uint8)))
 
 
-def poses(clip, ref, ciel=0.0):
-    """Similitude image -> référence pour chaque image, suivie de proche en proche puis lissée."""
+def poses(clip, ref, vivant=()):
+    """Position de chaque point de la référence dans chaque image : similitude + correction locale.
+
+    La caméra tourne un peu autour du feu : le fond et les bûches ne glissent pas de la même façon, une
+    correction globale ne suffit pas. Renvoie les similitudes inverses et une grille de corrections."""
     g_ref = cv2.cvtColor(ref, cv2.COLOR_RGB2GRAY)
+    h, w = g_ref.shape
     m = masque_fixe(ref)
-    m[:int(ciel * len(m))] = 0  # un ciel qui dérive ne doit pas servir de repère
-    p0 = cv2.goodFeaturesToTrack(g_ref, 1200, .01, 7, mask=m)
-    out, prec = [], np.eye(3)
+    for haut, bas in vivant:  # eau, aurore : un vrai mouvement ne doit pas servir de repère
+        m[int(haut * h):int(bas * h)] = 0
+    # points répartis par case, sinon les bûches contrastées les prennent tous
+    p0 = []
+    for y in range(0, h, h // 8):
+        for x in range(0, w, w // 12):
+            z = np.zeros_like(m)
+            z[y:y + h // 8, x:x + w // 12] = m[y:y + h // 8, x:x + w // 12]
+            p = cv2.goodFeaturesToTrack(g_ref, 25, .02, 6, mask=z)
+            if p is not None:
+                p0.append(p)
+    p0 = np.concatenate(p0)
+    pts = p0[:, 0]
+    gx, gy = np.meshgrid(np.linspace(0, w - 1, GRILLE[0]), np.linspace(0, h - 1, GRILLE[1]))
+    d2 = (gx[..., None] - pts[:, 0]) ** 2 + (gy[..., None] - pts[:, 1]) ** 2
+    poids = np.exp(-d2 / (2 * 32 ** 2)) + .003 * np.exp(-d2 / (2 * 130 ** 2))
+    proches = np.argsort(((pts[:, None] - pts[None]) ** 2).sum(-1), axis=1)[:, :12]
+    inv, champs, guess = [], [], p0.copy()
+    B, reste = np.eye(3)[:2], np.zeros_like(pts)
     for im in clip:
         g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY)
-        guess = cv2.perspectiveTransform(p0, np.linalg.inv(prec)).astype(np.float32)
-        p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.copy(), winSize=(31, 31), maxLevel=3,
+        p1, ok, _ = cv2.calcOpticalFlowPyrLK(g_ref, g, p0, guess.astype(np.float32), winSize=(31, 31), maxLevel=3,
                                              flags=cv2.OPTFLOW_USE_INITIAL_FLOW)
-        ok = ok.ravel() == 1
-        A, dedans = cv2.estimateAffinePartial2D(p1[ok], p0[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
+        ret, ok2, _ = cv2.calcOpticalFlowPyrLK(g, g_ref, p1, p0.copy(), winSize=(31, 31), maxLevel=3,
+                                               flags=cv2.OPTFLOW_USE_INITIAL_FLOW)
+        ok = (ok & ok2).ravel() == 1
+        ok &= np.linalg.norm((ret - p0)[:, 0], axis=1) < 1.5
+        A, dedans = cv2.estimateAffinePartial2D(p0[ok], p1[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
         if A is not None and dedans.sum() > 40:
-            prec = np.vstack([A, [0, 0, 1]])
-        out.append(prec[:2].copy())
-    return gaussian_filter1d(np.array(out), 2.0, axis=0, mode="nearest")
+            B = A
+        r = p1[:, 0] - cv2.transform(p0, B)[:, 0]
+        r[~ok] = np.nan
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            med = np.nanmedian(r[proches], axis=1)
+        # écarte étincelles et faux suivis : un point doit s'accorder avec ses voisins et avec l'image d'avant
+        bon = ok & (np.linalg.norm(r - med, axis=1) < 4) & (np.linalg.norm(med - reste, axis=1) < 5)
+        bon &= np.linalg.norm(med, axis=1) < 40
+        q = poids * bon
+        champs.append(np.stack([(q * np.where(bon, r[:, c], 0)).sum(-1) / (q.sum(-1) + 1e-5) for c in (0, 1)], -1))
+        reste = np.where(bon[:, None], med, .97 * reste)
+        guess = (cv2.transform(p0, B)[:, 0] + reste)[:, None]
+        inv.append(B)
+    lisse = lambda v, s: gaussian_filter1d(np.array(v), s, axis=0, mode="nearest")
+    return lisse(inv, 2.0), lisse(champs, 3.0).astype(np.float32)
 
 
 def charger(travail, ident):
     fs = sorted(pathlib.Path(travail).glob(f"{ident}_*.npy"), key=lambda f: int(f.stem.rsplit("_", 1)[1]))
     clips = [np.load(f)[DEBUT:-FIN] for f in fs]
-    ref = clips[0][len(clips[0]) // 2]
-    ech = L / ref.shape[1] * ZOOM
-    cadre = np.array([[ech, 0, L / 2 - ech * ref.shape[1] / 2], [0, ech, H / 2 - ech * ref.shape[0] / 2], [0, 0, 1]])
-    ps = []
-    for c in clips:
-        p = poses(c, ref, CIEL_FIXE.get(ident, (0,))[0])
-        print(ident, "dérive max corrigée (px) :", np.abs(p[:, :, 2]).max().round(1), flush=True)
-        ps.append([(cadre @ np.vstack([a, [0, 0, 1]]))[:2] for a in p])
-    return clips, ps
+    ref = clips[0][0]  # tous les clips partent du même décor : c'est là qu'ils se ressemblent le plus
+    h, w = ref.shape[:2]
+    vivant = VIVANT.get(ident, ())
+    if ident in CIEL_FIXE:
+        vivant = ((0, CIEL_FIXE[ident][0]), *vivant)
+    ps = [poses(c, ref, vivant) for c in clips]
+
+    def cartes(k, i, zoom, l, h_):
+        """Pour chaque pixel de sortie, où lire dans l'image du clip."""
+        ech = L / w * zoom
+        x = ((np.arange(l) + .5) * L / l - L / 2) / ech + w / 2
+        y = ((np.arange(h_) + .5) * H / h_ - H / 2) / ech + h / 2
+        X, Y = np.meshgrid(x.astype(np.float32), y.astype(np.float32))
+        B, c = ps[k][0][i], ps[k][1][i]
+        f = cv2.remap(c, X * ((GRILLE[0] - 1) / (w - 1)), Y * ((GRILLE[1] - 1) / (h - 1)), cv2.INTER_LINEAR,
+                      borderMode=cv2.BORDER_REPLICATE)
+        return ((B[0, 0] * X + B[0, 1] * Y + B[0, 2] + f[..., 0]).astype(np.float32),
+                (B[1, 0] * X + B[1, 1] * Y + B[1, 2] + f[..., 1]).astype(np.float32))
+
+    # plus petit zoom pour lequel aucun bord vide n'apparaît
+    for zoom in np.arange(1.02, 1.2, .01):
+        vide = 0
+        for k, c in enumerate(clips):
+            for i in range(0, len(c), 4):
+                X, Y = cartes(k, i, zoom, 48, 27)
+                vide = max(vide, -X.min(), X.max() - w + 1, -Y.min(), Y.max() - h + 1)
+        if vide < 1.5:
+            break
+    print(f"{ident} : zoom {zoom:.2f}, bord vide {vide:.1f} px, correction locale max "
+          f"{max(np.abs(p[1]).max() for p in ps):.1f} px", flush=True)
+    return clips, lambda k, i: cartes(k, i, zoom, L, H)
 
 
 def main(travail, ident, sortie, secondes=60):
-    clips, ps = charger(travail, ident)
+    clips, cartes = charger(travail, ident)
 
     def image(k, i):
-        return cv2.warpAffine(clips[k][i], ps[k][i], (L, H), flags=cv2.INTER_LANCZOS4,
-                              borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        return cv2.remap(clips[k][i], *cartes(k, i), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
 
     fige = None
     if ident in CIEL_FIXE:
