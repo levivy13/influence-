@@ -113,9 +113,9 @@ Tu payes. Ils reviennent. Tu payes encore. Ils reviennent toujours. {vid .6 tris
 Tu peux fuir. Tu fais ça depuis quinze ans. Tu en as assez de courir. {vid .5 triste}
 Alors tu fais la chose la plus folle de ta vie. {vid .5 neutre marche; sfx drumroll}
 Tu entres à la préfecture de police. De ton plein gré. {lieu bureau nuit; vid .35 neutre marche; henry .72 choc; flash}
-Tu t'assieds en face d'un homme qu'on appelle Monsieur Henry, et tu lui dis : je connais tous vos voleurs. {vid .3 ruse parle; henry .7 neutre}
-Tu lui donnes un marché. Tes secrets, contre ta liberté. {vid .32 neutre pointe; henry .7 ruse; icon handshake .51 .28 1.2}
-Monsieur Henry réfléchit. Et il te renvoie en prison. {henry .5 neutre; sfx thud}
+Tu t'assieds en face d'un homme qu'on appelle Monsieur Henry, et tu lui dis : je connais tous vos voleurs. {lieu bureau nuit; vid .3 ruse parle; henry .7 neutre}
+Tu lui donnes un marché. Tes secrets, contre ta liberté. {lieu bureau nuit; vid .32 neutre pointe; henry .7 ruse; icon handshake .51 .28 1.2}
+Monsieur Henry réfléchit. Et il te renvoie en prison. {lieu bureau nuit; henry .5 neutre; sfx thud}
 Mais cette fois, tu y vas comme espion. {lieu cellule nuit; vid .5 ruse; big ESPION; sfx magic}
 
 # 34 | 1810 | Prison de la Force | Le mouton | cellule | nuit | tension

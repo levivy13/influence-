@@ -251,7 +251,7 @@ def main():
         s = skia.Surface(W, H); frame(s.getCanvas(), tl, t); s.makeImageSnapshot().save(f"{base}_{int(t):04d}.png")
     if a.check or a.still: return
     ts = lambda x: f"{int(x // 60)}:{int(x % 60):02d}"
-    chap = "\n".join(f"{ts(m[0])} {ch['title'] or 'Prologue'}" for m, ch in zip(tl["mus"], ep["chapters"]))
+    chap = "\n".join(f"{ts(m[0])} {ch['title'] or ('La naissance' if ch['age'] else 'Prologue')}" for m, ch in zip(tl["mus"], ep["chapters"]))
     json.dump(dict(id=ep["id"], title=ep["title"], description=ep["description"].replace("\\n", "\n") + "\n\n" + chap, tags=[x.strip() for x in ep["tags"].split(",")], format="long", lang="fr", kids=False), open(base + ".json", "w"), indent=1, ensure_ascii=False)
     with tempfile.TemporaryDirectory() as tmp:
         wav = tmp + "/a.wav"; mixdown(tl, wav); tot = int(tl["total"] * FPS); n = (os.cpu_count() or 2) * 4
