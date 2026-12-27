@@ -22,13 +22,15 @@ def client():
 
 def body(meta, at=None):
     tags = " ".join("#" + t.replace(" ", "") for t in (meta.get("tags") or [])[:3])
-    desc = f"{meta['description']}\n\nJuicy Town Tales: original stories, characters and music for kids aged 3 to 7.\n\n{tags}"
-    st = {"privacyStatus": "private", "selfDeclaredMadeForKids": True, "embeddable": True}
+    kids, lang = meta.get("kids", True), meta.get("lang", "en")
+    about = "Juicy Town Tales: original stories, characters and music for kids aged 3 to 7.\n\n" if kids else ""
+    desc = f"{meta['description']}\n\n{about}{tags}"
+    st = {"privacyStatus": "private", "selfDeclaredMadeForKids": kids, "embeddable": True}
     if at:
         st["publishAt"] = at
     title = meta["title"]
-    return {"snippet": {"title": title if len(title) <= 100 else title[:99] + "…", "description": desc, "tags": meta.get("tags") or [], "categoryId": "1",
-                        "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": st}
+    return {"snippet": {"title": title if len(title) <= 100 else title[:99] + "…", "description": desc, "tags": meta.get("tags") or [], "categoryId": "1" if kids else "27",
+                        "defaultLanguage": lang, "defaultAudioLanguage": lang}, "status": st}
 
 
 def upload(fn, at=None, yt=None):

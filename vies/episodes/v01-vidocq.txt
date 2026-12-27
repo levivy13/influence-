@@ -1,0 +1,180 @@
+@title: Et si tu naissais dans la peau de Vidocq ? | Du bagne à chef de la police
+@description: Tu voles tes parents, tu t'évades du bagne, et tu finis par diriger la police de Paris. La vie entière d'Eugène-François Vidocq, l'homme qui a inspiré Jean Valjean ET Javert, racontée comme si c'était la tienne.\n\nCe qui vient de ses Mémoires, donc à prendre avec prudence, est signalé dans la vidéo.\n\nTu serais resté bandit ou devenu policier ? Et quelle vie veux-tu vivre ensuite ?
+@tags: vidocq, histoire de france, et si tu étais né, vie de vidocq, bagne, jean valjean, histoire vraie, napoléon, police, animation histoire
+@thumb: forcat | chef | BAGNARD | CHEF DE LA POLICE
+@thumbsets: bagne feu bureau nuit
+@p bebe: age=bebe hair=roux
+@p gosse: age=enfant hair=roux cut=fou coat=#7a5a3a pants=#4a3a2c
+@p ado: age=ado hair=roux cut=fou coat=#6b4a34 pants=#3a3230
+@p soldat: age=ado hair=roux cut=court coat=#2b3f7a under=#f4ecda pants=#e8dcc0 hat=bicorne extra=boutons
+@p vid: hair=roux cut=fou coat=#5a4a3f pants=#3a3230 beard=sale
+@p forcat: hair=roux cut=rase coat=#a3283a under=#d8b04a pants=#c9a35c beard=sale hat=bonnet hatc=#3f6b45 chaines=1
+@p marin: hair=roux cut=court coat=#27466b under=#f4ecda pants=#e8dcc0 hat=bonnet hatc=#27466b
+@p nonne: hair=roux coat=#1c1a24 hat=voile extra=robe under=#f4ecda
+@p chef: hair=roux cut=court coat=#22202a under=#f4ecda pants=#4a4a55 beard=favoris hat=haut foulard=1
+@p vieux: age=vieux hair=gris cut=court coat=#4a3648 under=#f4ecda pants=#3a3230 beard=favoris
+@p pere: hair=brun coat=#8a6a4a pants=#4a3a2c beard=moustache extra=tablier hat=chef
+@p mere: hair=brun cut=femme coat=#5a7a72 extra=robe
+@p garde: hair=noir coat=#27305a under=#f4ecda pants=#e8dcc0 hat=bicorne extra=boutons beard=moustache
+@p ami: hair=noir cut=fou coat=#4a5a3f pants=#3a3230 beard=barbe
+@p voyou: hair=noir cut=rase coat=#4a2f3a pants=#2a2830 beard=sale hat=casquette
+@p henry: age=vieux hair=gris coat=#3a4a3a under=#f4ecda pants=#2a2830 beard=favoris extra=medaille
+@p femme: hair=blond cut=femme coat=#a34a5a extra=robe
+@p juge: age=vieux hair=blanc cut=long coat=#8a1f2c extra=robe under=#f4ecda
+@p hugo: hair=brun cut=long coat=#2a2830 under=#f4ecda pants=#3a3230
+
+# |  |  |  | boulangerie | jour | tension
+Si tu naissais dans la peau de Vidocq, tu volerais ton propre père. {lieu boulangerie nuit; ado .5 ruse; icon money-bag .25 .4; sfx whoosh}
+Tu serais condamné aux travaux forcés. {lieu bagne gris; forcat .5 colere; sfx thud; shake}
+Tu t'évaderais, encore, et encore, et encore. {lieu port nuit; forcat .5 peur court; sfx whoosh}
+Une fois même, déguisé en bonne sœur. {lieu rue jour; nonne .5 ruse; sfx boing}
+Et l'homme que toute la police de France recherche finirait par la diriger. {lieu bureau nuit; chef .5 ruse; big CHEF DE LA POLICE; flash; sfx thud}
+# 0 | 1775 | Arras |  | boulangerie | jour | tension
+Mais pour l'instant, tu es un bébé. {bebe .5 neutre; mere .8 joie loin; sfx pop}
+Pas de chaînes. Pas de déguisement. Juste une odeur de pain chaud. {bebe .5 joie; icon bread .25 .4}
+Tu t'appelles Eugène-François Vidocq. Ton père est boulanger, à Arras. {bebe .35 joie; pere .68 joie}
+La nuit de ta naissance, il y a un orage terrible. {lieu rue nuit; vide; icon cloud-with-lightning-and-rain .5 .4 1.5; sfx thud; shake}
+La voisine regarde le ciel, et elle annonce que ta vie sera agitée. Elle n'a pas idée. {lieu boulangerie nuit; bebe .4 choc; mere .72 peur}
+
+# 13 | 1788 | Arras | Le voleur de la maison | boulangerie | jour | tension
+Tu grandis vite. Tu es fort, tu es malin, et tu te bats avec tout le quartier. {gosse .45 colere poing; sfx boing}
+On te surnomme le Vautrin. Le sanglier, en patois du Nord. {gosse .5 ruse; icon boar .25 .38 1.2; big LE SANGLIER}
+Retiens ce nom. Un jour, un immense écrivain va te le voler. {gosse .5 ruse}
+À la maison, il y a un trésor : les couverts en argent de tes parents. {gosse .35 ruse; icon fork-and-knife .7 .42 1.3}
+Alors tu les prends. Et tu les vends. {gosse .5 joie porte; icon money-bag .75 .4; sfx pop}
+Ton père finit par comprendre. {pere .35 colere pointe; gosse .7 peur; sfx thud}
+Et ton père fait une chose que tu n'oublieras jamais : il te fait arrêter. {pere .25 colere; gosse .52 peur; garde .8 colere}
+Dix jours de cachot. Par ton propre père. {lieu cellule nuit; gosse .5 triste tremble; big 10 JOURS DE CACHOT; sfx thud}
+Tu ressors. Et la leçon que tu as retenue, c'est qu'il fallait voler plus gros. {lieu rue jour; ado .5 ruse marche}
+
+# 15 | 1790 | Ostende | Le cirque | cirque | feu | cavale
+Une nuit, tu vides la caisse et tu t'enfuis vers la mer. Ton rêve, c'est l'Amérique. {lieu port nuit; ado .4 joie court; icon sailboat .75 .35}
+À Ostende, un inconnu très sympathique t'offre à boire. {lieu rue nuit; ado .35 joie; voyou .68 ruse parle}
+Le lendemain matin, tu te réveilles sans argent. Le voleur s'est fait voler. {lieu port aube; ado .5 choc; sfx oops}
+Plus d'Amérique. Tu as faim. Alors tu entres dans un cirque. {ado .5 triste marche}
+Tu balaies les cages. Puis on te propose un rôle : le sauvage des mers du Sud. {ado .5 neutre; icon lion .24 .38; icon monkey .77 .38}
+Ton numéro, c'est de manger de la viande crue devant le public. {ado .5 choc; icon cut-of-meat .25 .4 1.2; sfx oops}
+Tu refuses. On te frappe. Tu pars. {voyou .3 colere frappe; ado .66 peur; sfx thud; shake}
+C'est ce que tu raconteras dans tes Mémoires. Et tes Mémoires, on en reparlera. {ado .5 ruse}
+Tu rentres à Arras, à genoux. Ta mère pleure, ton père pardonne. {lieu boulangerie jour; mere .25 triste; ado .5 triste prie; pere .76 triste}
+Ça ne va pas durer. {ado .5 ruse}
+
+# 17 | 1792 | Valmy | Quinze duels | champ | feu | cavale
+C'est la Révolution. L'armée recrute. Tu signes. {soldat .5 joie; icon crossed-swords .25 .38 1.2; sfx tada}
+En six mois, tu te vantes d'avoir livré quinze duels. {soldat .32 colere poing; garde .7 colere poing flip; sfx whoosh; big 15 DUELS}
+Les ennemis ? Non. Tes camarades. {soldat .5 ruse}
+Tu connais Valmy, puis Jemmapes. Les canons, la boue, la peur. {soldat .35 peur; garde .68 peur loin; shake; sfx thud}
+Et puis, un jour, tu frappes un supérieur. {soldat .35 colere frappe; garde .68 choc; sfx thud; shake}
+Pour ça, on fusille. Alors tu désertes. {soldat .5 peur court; sfx whoosh}
+Tu changes de régiment comme on change de chemise. Faux nom, faux papiers, nouvelle vie. {marin .3 ruse; soldat .55 ruse; vid .8 ruse}
+Tu viens de découvrir ton vrai talent : devenir quelqu'un d'autre. {vid .5 ruse; big QUELQU'UN D'AUTRE; sfx magic}
+
+# 20 | 1795 | Lille | La signature | cellule | nuit | drame
+À vingt ans, tu te bats avec un officier pour une femme. {lieu rue nuit; vid .28 colere frappe; femme .52 choc loin; garde .74 colere; sfx thud}
+Trois mois de prison. Trois petits mois. Tu pourrais attendre. {vid .5 neutre assis}
+Dans ta cellule, il y a un paysan. Il a volé des céréales pour nourrir ses enfants. {ami .32 triste assis; vid .68 neutre; icon sheaf-of-rice .5 .3}
+Il a pris six ans. {ami .5 triste tremble; big 6 ANS; sfx thud}
+Quelques jours plus tard, un ordre de libération arrive. Il est libre ! {ami .4 joie bras; vid .7 joie; icon scroll .55 .26; sfx tada}
+Sauf que le document est faux. {icon scroll .5 .4 1.6; sfx oops; vid .2 choc}
+Et qu'il a été fabriqué dans ta cellule. {vid .5 peur; garde .8 colere pointe flip}
+Tu jures que tu n'as rien écrit. Personne ne te croit. Et on ne saura jamais vraiment. {vid .5 triste parle}
+Huit ans de travaux forcés. {lieu tribunal gris; juge .5 colere pointe loin; vid .25 choc; big 8 ANS DE BAGNE; sfx thud; shake}
+Tu es entré pour trois mois. {vid .5 choc}
+
+# 22 | 1798 | Brest | Le bagne | bagne | gris | drame
+On t'attache par le cou à d'autres hommes. On appelle ça la chaîne. {forcat .25 triste marche; ami .5 triste marche; voyou .76 colere marche; sfx thud}
+Vous traversez la France à pied, enchaînés, pendant des semaines. {lieu champ gris; forcat .3 triste marche; voyou .6 triste marche; garde .85 colere marche loin}
+À Brest, on te rase la tête. Casaque rouge. Bonnet. Fers aux pieds. {forcat .5 colere; icon chains .2 .4 1.2; sfx thud}
+Autour de toi, des tueurs, des faussaires, des innocents. Tu écoutes tout. {forcat .5 ruse; voyou .2 colere loin; ami .8 triste loin}
+Leurs codes, leur argot, leurs planques. Tu retiens chaque visage. {forcat .5 ruse; icon brain .25 .36; icon key .76 .36}
+Souviens-toi de ça aussi. C'est l'arme la plus puissante que tu auras jamais. {forcat .5 ruse}
+Huit jours après ton arrivée, tu tentes de t'évader. Raté. {forcat .45 peur court; garde .75 colere pointe flip; sfx oops}
+Alors tu trouves un costume de matelot. {icon anchor .25 .38; marin .5 ruse; sfx pop}
+Tu marches vers la porte. Lentement. Sans te retourner. {marin .45 peur marche; garde .8 neutre loin}
+Le garde te regarde. {garde .5 colere; sfx drumroll}
+Et il te laisse passer. {marin .35 joie marche; garde .72 neutre; sfx tada; big LIBRE !}
+
+# 23 | 1799 | Toulon | La cavale | port | nuit | cavale
+Libre, oui. Mais partout en France, ton signalement circule. {vid .5 peur marche; icon scroll .25 .38}
+Alors tu deviens marchand de bœufs. {lieu champ jour; vid .4 joie; icon ox .72 .42 1.4; sfx boing}
+Tu deviens marin, et même religieuse. {lieu rue jour; marin .3 ruse; nonne .68 ruse; sfx pop}
+Mais on te reprend. Et cette fois, on t'envoie à Toulon, au pire endroit : avec les récidivistes. {lieu bagne feu; forcat .5 colere; garde .8 colere flip; sfx thud}
+Ne pense pas aux chaînes. Pense à la sortie. {forcat .5 ruse; icon key .25 .38}
+Quelques mois plus tard, une femme t'aide. Et tu disparais encore. {lieu port nuit; femme .35 ruse; vid .62 joie; sfx whoosh}
+Tu es le roi de l'évasion. Tout le monde dans la pègre connaît ton nom. {vid .5 ruse bras; big LE ROI DE L'ÉVASION; sfx tada}
+Mais être célèbre quand on se cache, c'est une malédiction. {vid .5 triste; voyou .15 ruse loin; ami .85 ruse loin flip}
+
+# 33 | 1809 | Paris | Le chantage | rue | nuit | tension
+Dix ans passent. Tu es à Paris. Tu as une boutique de vêtements, une compagne, et ta mère vit avec toi. {lieu rue jour; mere .25 joie; vid .5 joie; femme .76 joie}
+Pour la première fois, tu es presque heureux. {vid .5 joie}
+Et puis un matin, la porte s'ouvre. Deux visages du bagne. {voyou .3 ruse; ami .5 ruse; vid .78 choc; sfx thud}
+Ils sourient. Ils veulent de l'argent, sinon ils parlent. {voyou .35 ruse parle; vid .68 colere; icon money-bag .52 .28}
+Tu payes. Ils reviennent. Tu payes encore. Ils reviennent toujours. {vid .6 triste; voyou .3 ruse; icon money-with-wings .5 .28 1.2; sfx oops}
+Tu peux fuir. Tu fais ça depuis quinze ans. Tu en as assez de courir. {vid .5 triste}
+Alors tu fais la chose la plus folle de ta vie. {vid .5 neutre marche; sfx drumroll}
+Tu entres à la préfecture de police. De ton plein gré. {lieu bureau nuit; vid .35 neutre marche; henry .72 choc; flash}
+Tu t'assieds en face d'un homme qu'on appelle Monsieur Henry, et tu lui dis : je connais tous vos voleurs. {vid .3 ruse parle; henry .7 neutre}
+Tu lui donnes un marché. Tes secrets, contre ta liberté. {vid .32 neutre pointe; henry .7 ruse; icon handshake .51 .28 1.2}
+Monsieur Henry réfléchit. Et il te renvoie en prison. {henry .5 neutre; sfx thud}
+Mais cette fois, tu y vas comme espion. {lieu cellule nuit; vid .5 ruse; big ESPION; sfx magic}
+
+# 34 | 1810 | Prison de la Force | Le mouton | cellule | nuit | tension
+Un prisonnier qui espionne pour la police, on appelle ça un mouton. {vid .5 neutre; icon ewe .25 .38 1.2}
+Si les autres le découvrent, tu ne passes pas la nuit. {voyou .25 colere loin; vid .5 peur; ami .78 colere loin flip}
+Mais qui se méfierait de Vidocq ? Le roi de l'évasion ? Tu es leur héros. {voyou .28 joie bras; vid .52 ruse; ami .78 joie bras}
+Ils te racontent tout. Leurs coups, leurs complices, leurs cachettes. {voyou .32 ruse parle; vid .66 ruse}
+Et la nuit, tu fais passer les noms dehors. {vid .5 ruse; icon scroll .25 .38; sfx whoosh}
+Ça dure vingt et un mois. Vingt et un mois à dormir à côté d'hommes que tu trahis. {vid .5 triste assis; ami .8 dort loin; big 21 MOIS}
+Es-tu un traître ? Ou un homme qui sauve sa peau ? Tu y penses toutes les nuits. {vid .5 triste}
+Enfin, la police organise ta sortie. On fait croire à une évasion. {vid .45 joie court; garde .8 ruse loin; sfx whoosh}
+Une de plus. Personne n'est étonné. {voyou .35 joie; ami .65 joie}
+
+# 36 | 1811 | Paris | La Sûreté | bureau | jour | gloire
+Et maintenant, tu proposes une idée que tout le monde trouve absurde. {chef .35 ruse parle; henry .72 choc}
+Pour attraper des voleurs, il faut des voleurs. {chef .5 ruse; big DES VOLEURS CONTRE LES VOLEURS; sfx thud}
+Tu crées une petite brigade. Tes agents ? D'anciens bagnards. {voyou .2 ruse; ami .42 ruse; chef .62 joie; marin .84 ruse; sfx tada}
+Pas d'uniforme. Des déguisements. On se fond dans la foule, on écoute, on suit. {lieu rue nuit; voyou .28 ruse marche; chef .55 ruse; nonne .8 ruse}
+Les autres policiers te détestent. {garde .3 colere pointe; chef .68 ruse; garde .12 colere loin}
+Mais les chiffres parlent. En une seule année, avec une poignée d'hommes, plus de huit cents arrestations. {chef .5 joie; big 800 ARRESTATIONS; sfx tada; icon chains .2 .45}
+Tu notes tout. Une fiche par criminel : le nom, le visage, les habitudes. {chef .4 neutre; icon card-file-box .72 .4 1.4}
+Les visages que tu as appris au bagne, tu te rappelles ? Les voilà, tes armes. {chef .5 ruse}
+Le plus fou, c'est que pendant tout ce temps, tu es toujours officiellement un évadé. {forcat .3 ruse; chef .66 ruse; sfx oops}
+Le chef de la Sûreté est recherché par la police. {chef .5 choc; big RECHERCHÉ; sfx thud; shake}
+Il faut attendre 1818 pour que le roi Louis XVIII te gracie. {chef .5 triste prie; icon crown .5 .25 1.3; sfx magic}
+Tu as quarante-deux ans. Et pour la première fois depuis tes vingt ans, tu es un homme libre. {lieu rue aube; chef .5 joie bras; flash}
+
+# 53 | 1828 | Saint-Mandé | L'usine | atelier | jour | gloire
+En 1827, un nouveau chef arrive. Il ne t'aime pas. Tu claques la porte. {lieu bureau jour; henry .7 colere pointe flip; chef .32 colere marche; sfx thud}
+Tu publies tes Mémoires. Énorme succès dans toute l'Europe. {lieu rue jour; chef .5 joie; icon books .24 .38 1.3; sfx tada}
+Seul problème : d'autres auteurs ont largement brodé dessus. C'est pour ça qu'on doit se méfier de certaines histoires. {chef .5 colere; icon pencil .76 .38}
+Avec l'argent, tu ouvres une usine de papier. Et tu embauches qui ? D'anciens détenus, dont personne ne veut. {voyou .2 joie; vieux .5 joie; ami .8 joie}
+Tu te souviens du paysan qui a pris six ans pour des céréales. {ami .5 triste; icon sheaf-of-rice .25 .38}
+Les voisins sont furieux. Les clients s'en vont. Tu perds presque tout. {vieux .5 triste; icon chart-decreasing .25 .38 1.2; sfx oops}
+Mais un écrivain entend parler de toi. Il s'appelle Honoré de Balzac. {hugo .5 neutre; icon fountain-pen .75 .38}
+Il crée un personnage de forçat génial. Et il l'appelle Vautrin. {hugo .35 ruse; forcat .68 ruse; big VAUTRIN; sfx magic}
+Ton surnom d'enfant. {gosse .5 ruse; lieu boulangerie jour}
+
+# 58 | 1833 | Paris | Le premier détective | bureau | nuit | tension
+À cinquante-huit ans, tu inventes encore un métier. {vieux .5 ruse; icon magnifying-glass-tilted-left .25 .38 1.2; sfx pop}
+Un bureau de renseignements, pour les commerçants victimes d'escrocs. {vieux .35 neutre; femme .7 triste parle}
+On considère souvent que c'est la première agence de détectives privés du monde. {vieux .5 joie; big DÉTECTIVE PRIVÉ; sfx tada}
+La police déteste ça. Elle fouille tes bureaux. Elle emporte tes dossiers. {garde .25 colere; vieux .52 colere; garde .8 colere flip; sfx thud}
+En 1843, on te condamne à cinq ans de prison. À soixante-sept ans. {lieu tribunal gris; juge .5 colere loin; vieux .27 choc; sfx thud; shake}
+Tu fais appel. L'audience dure quelques minutes. Acquitté. {lieu tribunal jour; vieux .5 joie bras; big ACQUITTÉ; sfx tada}
+Mais tu as déjà passé des mois en cellule. Les clients sont partis. {lieu cellule gris; vieux .5 triste assis}
+
+# 81 | 1857 | Paris | La dernière évasion | chambre | nuit | drame
+Tu vieillis. Ta femme est morte. Tes amis aussi. {vieux .5 triste assis}
+Un romancier connaît bien ton histoire. Il s'appelle Victor Hugo. {hugo .35 neutre parle; vieux .68 neutre}
+Il prépare un livre immense. Avec un ancien bagnard au grand cœur, qui dirige une usine et cache son passé. {forcat .3 triste; vieux .68 joie}
+Et avec un policier obstiné, qui le traque pendant des années. {garde .3 colere; hugo .7 ruse}
+Jean Valjean, et Javert. {forcat .3 triste; garde .7 colere flip; big VALJEAN ET JAVERT; sfx thud}
+Tout le monde voit deux ennemis. Mais les deux, c'est un peu toi. {vieux .5 neutre}
+Tu ne liras jamais ce livre. Il sortira cinq ans trop tard. {vieux .5 triste; icon open-book .25 .38}
+Le 11 mai 1857, tu fermes les yeux. Dans ton lit. Libre. {vieux .5 dort assis; sfx sparkle}
+On raconte qu'après ta mort, onze femmes se sont présentées. Chacune avec un testament qui lui laissait tout. {femme .2 choc; mere .5 colere; femme .8 colere; sfx oops; big 11 HÉRITIÈRES}
+Même mort, tu avais encore un tour dans ton sac. {chef .5 ruse; lieu rue nuit}
+Ton père t'a mis en prison pour quelques pièces. La justice t'a pris ta jeunesse pour une signature. {gosse .3 triste; forcat .68 triste; lieu cellule nuit}
+Tu aurais pu finir comme les autres. Tu as fait de tes chaînes un métier. {forcat .3 colere; chef .68 ruse; lieu bagne aube}
+Vidocq s'est évadé toute sa vie. Mais la seule prison dont il n'est jamais sorti, c'est sa réputation. {chef .5 neutre; lieu rue aube}
+Alors dis-moi : à sa place, tu serais resté bandit, ou tu aurais changé de camp ? {voyou .3 ruse; chef .7 ruse; lieu rue nuit; big BANDIT OU POLICIER ?}
