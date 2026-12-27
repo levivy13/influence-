@@ -45,6 +45,7 @@ Alors tu les prends. Et tu les vends. {gosse .5 joie porte; icon money-bag .75 .
 Ton père finit par comprendre. {pere .35 colere pointe; gosse .7 peur; sfx thud}
 Et ton père fait une chose que tu n'oublieras jamais : il te fait arrêter. {pere .25 colere; gosse .52 peur; garde .8 colere}
 Dix jours de cachot. Par ton propre père. {lieu cellule nuit; gosse .5 triste tremble; big 10 JOURS DE CACHOT; sfx thud}
+Dix jours dans le noir, à écouter les vrais voleurs parler. Et toi, tu prends des notes dans ta tête. {lieu cellule nuit; gosse .35 ruse; voyou .72 ruse parle}
 Tu ressors. Et la leçon que tu as retenue, c'est qu'il fallait voler plus gros. {lieu rue jour; ado .5 ruse marche}
 
 # 15 | 1790 | Ostende | Le cirque | cirque | feu | cavale
@@ -53,6 +54,7 @@ Une nuit, tu vides la caisse et tu t'enfuis vers la mer. Ton rêve, c'est l'Amé
 Le lendemain matin, tu te réveilles sans argent. Le voleur s'est fait voler. {lieu port aube; ado .5 choc; sfx oops}
 Plus d'Amérique. Tu as faim. Alors tu entres dans un cirque. {ado .5 triste marche}
 Tu balaies les cages. Puis on te propose un rôle : le sauvage des mers du Sud. {ado .5 neutre; icon lion .24 .38; icon monkey .77 .38}
+On te fait dormir dans la paille, à côté des animaux, et on te nourrit avec leurs restes. {ado .5 triste assis}
 Ton numéro, c'est de manger de la viande crue devant le public. {ado .5 choc; icon cut-of-meat .25 .4 1.2; sfx oops}
 Tu refuses. On te frappe. Tu pars. {voyou .3 colere frappe; ado .66 peur; sfx thud; shake}
 C'est ce que tu raconteras dans tes Mémoires. Et tes Mémoires, on en reparlera. {ado .5 ruse}
@@ -67,6 +69,7 @@ Tu connais Valmy, puis Jemmapes. Les canons, la boue, la peur. {soldat .35 peur;
 Et puis, un jour, tu frappes un supérieur. {soldat .35 colere frappe; garde .68 choc; sfx thud; shake}
 Pour ça, on fusille. Alors tu désertes. {soldat .5 peur court; sfx whoosh}
 Tu changes de régiment comme on change de chemise. Faux nom, faux papiers, nouvelle vie. {marin .3 ruse; soldat .55 ruse; vid .8 ruse}
+À force de mentir, tu apprends à marcher, à parler et à regarder comme un autre homme. {vid .5 ruse marche}
 Tu viens de découvrir ton vrai talent : devenir quelqu'un d'autre. {vid .5 ruse; big QUELQU'UN D'AUTRE; sfx magic}
 
 # 20 | 1795 | Lille | La signature | cellule | nuit | drame
@@ -80,10 +83,12 @@ Et qu'il a été fabriqué dans ta cellule. {vid .5 peur; garde .8 colere pointe
 Tu jures que tu n'as rien écrit. Personne ne te croit. Et on ne saura jamais vraiment. {vid .5 triste parle}
 Huit ans de travaux forcés. {lieu tribunal gris; juge .5 colere pointe loin; vid .25 choc; big 8 ANS DE BAGNE; sfx thud; shake}
 Tu es entré pour trois mois. {vid .5 choc}
+Et tu te fais une promesse : aucune porte ne te gardera jamais enfermé. {vid .5 colere poing; sfx thud}
 
 # 22 | 1798 | Brest | Le bagne | bagne | gris | drame
 On t'attache par le cou à d'autres hommes. On appelle ça la chaîne. {forcat .25 triste marche; ami .5 triste marche; voyou .76 colere marche; sfx thud}
 Vous traversez la France à pied, enchaînés, pendant des semaines. {lieu champ gris; forcat .3 triste marche; voyou .6 triste marche; garde .85 colere marche loin}
+Dans les villages, les gens sortent pour vous regarder passer. Certains crient. D'autres vous jettent du pain. {lieu rue gris; forcat .4 triste marche; femme .78 triste loin}
 À Brest, on te rase la tête. Casaque rouge. Bonnet. Fers aux pieds. {forcat .5 colere; icon chains .2 .4 1.2; sfx thud}
 Autour de toi, des tueurs, des faussaires, des innocents. Tu écoutes tout. {forcat .5 ruse; voyou .2 colere loin; ami .8 triste loin}
 Leurs codes, leur argot, leurs planques. Tu retiens chaque visage. {forcat .5 ruse; icon brain .25 .36; icon key .76 .36}
@@ -93,10 +98,12 @@ Alors tu trouves un costume de matelot. {icon anchor .25 .38; marin .5 ruse; sfx
 Tu marches vers la porte. Lentement. Sans te retourner. {marin .45 peur marche; garde .8 neutre loin}
 Le garde te regarde. {garde .5 colere; sfx drumroll}
 Et il te laisse passer. {marin .35 joie marche; garde .72 neutre; sfx tada; big LIBRE !}
+Tu continues à marcher. Tu ne cours pas. Celui qui court, on le regarde. {marin .5 ruse marche; lieu port aube}
 
 # 23 | 1799 | Toulon | La cavale | port | nuit | cavale
 Libre, oui. Mais partout en France, ton signalement circule. {vid .5 peur marche; icon scroll .25 .38}
 Alors tu deviens marchand de bœufs. {lieu champ jour; vid .4 joie; icon ox .72 .42 1.4; sfx boing}
+À chaque village, une nouvelle histoire. À chaque auberge, un nouveau nom. {lieu rue nuit; vid .5 ruse marche}
 Tu deviens marin, et même religieuse. {lieu rue jour; marin .3 ruse; nonne .68 ruse; sfx pop}
 Mais on te reprend. Et cette fois, on t'envoie à Toulon, au pire endroit : avec les récidivistes. {lieu bagne feu; forcat .5 colere; garde .8 colere flip; sfx thud}
 Ne pense pas aux chaînes. Pense à la sortie. {forcat .5 ruse; icon key .25 .38}
@@ -124,6 +131,7 @@ Si les autres le découvrent, tu ne passes pas la nuit. {voyou .25 colere loin; 
 Mais qui se méfierait de Vidocq ? Le roi de l'évasion ? Tu es leur héros. {voyou .28 joie bras; vid .52 ruse; ami .78 joie bras}
 Ils te racontent tout. Leurs coups, leurs complices, leurs cachettes. {voyou .32 ruse parle; vid .66 ruse}
 Et la nuit, tu fais passer les noms dehors. {vid .5 ruse; icon scroll .25 .38; sfx whoosh}
+Le lendemain, dans Paris, des hommes sont arrêtés. Et personne ne comprend qui a parlé. {lieu rue nuit; voyou .35 choc; garde .7 colere pointe flip}
 Ça dure vingt et un mois. Vingt et un mois à dormir à côté d'hommes que tu trahis. {vid .5 triste assis; ami .8 dort loin; big 21 MOIS}
 Es-tu un traître ? Ou un homme qui sauve sa peau ? Tu y penses toutes les nuits. {vid .5 triste}
 Enfin, la police organise ta sortie. On fait croire à une évasion. {vid .45 joie court; garde .8 ruse loin; sfx whoosh}
@@ -134,6 +142,7 @@ Et maintenant, tu proposes une idée que tout le monde trouve absurde. {chef .35
 Pour attraper des voleurs, il faut des voleurs. {chef .5 ruse; big DES VOLEURS CONTRE LES VOLEURS; sfx thud}
 Tu crées une petite brigade. Tes agents ? D'anciens bagnards. {voyou .2 ruse; ami .42 ruse; chef .62 joie; marin .84 ruse; sfx tada}
 Pas d'uniforme. Des déguisements. On se fond dans la foule, on écoute, on suit. {lieu rue nuit; voyou .28 ruse marche; chef .55 ruse; nonne .8 ruse}
+Toi-même, tu te déguises en mendiant, en marchand, en vieillard. Des voleurs te racontent leurs plans sans savoir à qui ils parlent. {lieu rue nuit; voyou .32 ruse parle; vieux .7 ruse}
 Les autres policiers te détestent. {garde .3 colere pointe; chef .68 ruse; garde .12 colere loin}
 Mais les chiffres parlent. En une seule année, avec une poignée d'hommes, plus de huit cents arrestations. {chef .5 joie; big 800 ARRESTATIONS; sfx tada; icon chains .2 .45}
 Tu notes tout. Une fiche par criminel : le nom, le visage, les habitudes. {chef .4 neutre; icon card-file-box .72 .4 1.4}
@@ -149,6 +158,7 @@ Tu publies tes Mémoires. Énorme succès dans toute l'Europe. {lieu rue jour; c
 Seul problème : d'autres auteurs ont largement brodé dessus. C'est pour ça qu'on doit se méfier de certaines histoires. {chef .5 colere; icon pencil .76 .38}
 Avec l'argent, tu ouvres une usine de papier. Et tu embauches qui ? D'anciens détenus, dont personne ne veut. {voyou .2 joie; vieux .5 joie; ami .8 joie}
 Tu te souviens du paysan qui a pris six ans pour des céréales. {ami .5 triste; icon sheaf-of-rice .25 .38}
+Toi, tu sais ce que vaut un homme à qui personne ne donne une deuxième chance. {vieux .5 neutre}
 Les voisins sont furieux. Les clients s'en vont. Tu perds presque tout. {vieux .5 triste; icon chart-decreasing .25 .38 1.2; sfx oops}
 Mais un écrivain entend parler de toi. Il s'appelle Honoré de Balzac. {hugo .5 neutre; icon fountain-pen .75 .38}
 Il crée un personnage de forçat génial. Et il l'appelle Vautrin. {hugo .35 ruse; forcat .68 ruse; big VAUTRIN; sfx magic}
@@ -157,6 +167,7 @@ Ton surnom d'enfant. {gosse .5 ruse; lieu boulangerie jour}
 # 58 | 1833 | Paris | Le premier détective | bureau | nuit | tension
 À cinquante-huit ans, tu inventes encore un métier. {vieux .5 ruse; icon magnifying-glass-tilted-left .25 .38 1.2; sfx pop}
 Un bureau de renseignements, pour les commerçants victimes d'escrocs. {vieux .35 neutre; femme .7 triste parle}
+Les commerçants payent un abonnement. En échange, tu leur dis à qui ne surtout pas faire confiance. {vieux .5 ruse parle; icon scroll .25 .38}
 On considère souvent que c'est la première agence de détectives privés du monde. {vieux .5 joie; big DÉTECTIVE PRIVÉ; sfx tada}
 La police déteste ça. Elle fouille tes bureaux. Elle emporte tes dossiers. {garde .25 colere; vieux .52 colere; garde .8 colere flip; sfx thud}
 En 1843, on te condamne à cinq ans de prison. À soixante-sept ans. {lieu tribunal gris; juge .5 colere loin; vieux .27 choc; sfx thud; shake}

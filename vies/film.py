@@ -84,13 +84,26 @@ def parse(fn):
     return ep
 
 
+def tighten(a, keep=.13):
+    """Shorten every silence inside a line to `keep` seconds, so the voice flows."""
+    n = SR // 100
+    quiet = [np.max(np.abs(a[i:i + n])) < .015 for i in range(0, len(a), n)]
+    out, run = [], 0
+    for i, q in enumerate(quiet):
+        run = run + 1 if q else 0
+        if run <= keep * 100:
+            out.append(a[i * n:(i + 1) * n])
+    return np.concatenate(out)
+
+
 def speak(line):
-    fn = os.path.join(draw.CACHE, "tts", hashlib.sha1(f"fr|{VOICE}|0.97|{line}".encode()).hexdigest()[:20] + ".npy")
+    fn = os.path.join(draw.CACHE, "tts", hashlib.sha1(f"fr|{VOICE}|0.95t|{line}".encode()).hexdigest()[:20] + ".npy")
     if os.path.exists(fn):
         return np.load(fn)
-    a, _ = audio._tts().create(re.sub(r"\bXVIII\b", "dix-huit", re.sub(r"\bXVI\b", "seize", re.sub(r"\bXIV\b", "quatorze", line))), voice=VOICE, speed=.97, lang="fr-fr")
+    a, _ = audio._tts().create(re.sub(r"\bXVIII\b", "dix-huit", re.sub(r"\bXVI\b", "seize", re.sub(r"\bXIV\b", "quatorze", line))), voice=VOICE, speed=.95, lang="fr-fr")
     loud = np.where(np.abs(a) > .012)[0]
-    a = a[max(0, loud[0] - 500):loud[-1] + 1500]
+    a = a[max(0, loud[0] - 300):loud[-1] + 900]
+    a = tighten(a)
     a = np.tanh(a * (.18 / np.sqrt(np.mean(a[np.abs(a) > .02] ** 2)))).astype(np.float32)
     os.makedirs(os.path.dirname(fn), exist_ok=True)
     np.save(fn, a)
@@ -103,16 +116,16 @@ def build(ep):
     for ci, ch in enumerate(ep["chapters"]):
         c0 = t
         if ch["title"]:
-            shots.append(dict(card=True, ch=ch, prev=ep["chapters"][ci - 1]["age"] if ci else "0", t0=t, t1=t + 2.1)); fx.append((t, "thud", .8)); t += 2.1
+            shots.append(dict(card=True, ch=ch, prev=ep["chapters"][ci - 1]["age"] if ci else "0", t0=t, t1=t + 1.5)); fx.append((t, "thud", .8)); t += 1.5
         who, icons = [], []
         for b in ch["lines"]:
             a = speak(b["say"])
             who, icons = ([] if b.get("vide") else b.get("who", who)), b.get("icons", [])
             for x in b.get("sfx", []): fx.append((t, x, .5))
             if icons and not b.get("sfx"): fx.append((t, "pop", .22))
-            d = len(a) / SR + .34
+            d = len(a) / SR + .07
             shots.append(dict(b, who=who, icons=icons, ch=ch, t0=t, t1=t + d, talk=len(a) / SR, n=n, place=b.get("place", ch["place"]), light=b.get("light", ch["light"])))
-            clips.append((t + .06, a)); t += d; n += 1
+            clips.append((t + .02, a)); t += d; n += 1
         mus.append((c0, t, ch["music"]))
     return dict(ep=ep, shots=shots, total=t + .8, clips=clips, fx=fx, mus=mus)
 
