@@ -12,6 +12,7 @@ from scipy.ndimage import gaussian_filter1d
 
 DEBUT, FIN, FONDU, IPS = 16, 9, 14, 24  # images figées du départ, images floues de la fin, fondu
 L, H = 1920, 1080
+TEINTE = np.array([.8, 1.4, 2.6], np.float32)  # extinction par canal : le bleu puis le vert partent d'abord
 GRILLE = (49, 29)  # finesse de la correction locale
 # bandes horizontales qui bougent vraiment (fractions de la hauteur) : vagues, aurore
 VIVANT = {"plage": ((0, .32),), "aurore": ((0, .19),)}
@@ -195,9 +196,11 @@ def main(travail, ident, sortie, secondes=60, decor4k=None):
         s, fin = ordre[(n + 1) % len(ordre)], len(clips[k]) - FONDU
         for i in range(FONDU, len(clips[k])):
             im = image(k, i)
-            if i >= fin:  # fondu en lumière linéaire
+            if i >= fin:  # le décor commun reste ; l'ancienne flamme meurt en orange, la nouvelle naît de même
                 a = (i - fin + 1) / (FONDU + 1)
-                im = ((1 - a) * np.maximum(im, 0) ** 2.2 + a * np.maximum(image(s, i - fin), 0) ** 2.2) ** (1 / 2.2)
+                suite = image(s, i - fin)
+                commun = np.minimum(im, suite)
+                im = commun + (im - commun) * (1 - a) ** TEINTE + (suite - commun) * a ** TEINTE
             if fige is not None:
                 f = fige(im)
                 im = im * (1 - f) + ciel * f
