@@ -31,6 +31,12 @@ Les images sont calculées hors de GitHub (modèles lourds), puis la boucle est 
     python animer.py clips <modeles> <travail> decors <nb_clips> <scene>...
     python boucle.py <travail> <scene> boucles/<scene>.mp4
 
+En 4K (la cheminée est faite ainsi), le décor passe d'abord par un croquis puis par un ajout de matière :
+
+    python croquis.py <sdxl.safetensors> <decor.png> 2
+    python detail4k.py <sdxl.safetensors> <decor.png> <decor_4k.png>
+    python boucle.py <travail> <scene> boucles/<scene>.mp4 60 <decor_4k.png>
+
 Ajoutez ensuite la scène dans `scenes.py` et `videos.json`, et sa miniature dans `miniatures/`.
 
 Modèles : RealVisXL V5 Lightning (openrail++) et LTX-Video 2B 0.9.8 (usage commercial gratuit sous 10 M$ de revenus

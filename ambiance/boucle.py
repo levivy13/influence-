@@ -104,10 +104,10 @@ def charger(travail, ident):
     ps = [poses(c, ref, vivant) for c in clips]
 
     def grille(zoom, l, h_):
-        """Position, dans la référence, de chaque pixel de sortie."""
+        """Position, dans la référence, de l x h_ pixels de sortie, bords compris."""
         ech = L / w * zoom
-        x = ((np.arange(l) + .5) * L / l - L / 2) / ech + w / 2
-        y = ((np.arange(h_) + .5) * H / h_ - H / 2) / ech + h / 2
+        x = (np.linspace(.5, L - .5, l) - L / 2) / ech + w / 2
+        y = (np.linspace(.5, H - .5, h_) - H / 2) / ech + h / 2
         return np.meshgrid(x.astype(np.float32), y.astype(np.float32))
 
     # plus petit zoom pour lequel aucun bord vide n'apparaît
