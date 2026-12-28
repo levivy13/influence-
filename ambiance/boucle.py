@@ -1,4 +1,6 @@
-"""Clips -> boucle 1080p stable et sans raccord.  python boucle.py <travail> <scene> <sortie.mp4>
+"""Clips -> boucle 1080p stable et sans raccord.  python boucle.py <travail> <scene> <sortie.mp4> [secondes] [decor_4k.png]
+
+    python boucle.py plaque <travail> <scene> <plaque.png>   (décor sans flammes, pour detail4k.py)
 
 L'IA fait légèrement tourner la caméra : chaque image est recalée, zone par zone, sur une pose commune, ce qui permet
 aussi d'enchaîner les clips par un fondu où seules les flammes changent.
@@ -81,6 +83,15 @@ def poses(clip, ref, vivant=()):
     return lisse(inv), lisse(champs).astype(np.float32)
 
 
+def lire(pose, i, X, Y, w, h):
+    """Pour chaque point (X, Y) de la référence, où lire dans l'image i du clip."""
+    B, c = pose[0][i], pose[1][i]
+    f = cv2.remap(c, X * ((GRILLE[0] - 1) / (w - 1)), Y * ((GRILLE[1] - 1) / (h - 1)), cv2.INTER_LINEAR,
+                  borderMode=cv2.BORDER_REPLICATE)
+    return ((B[0, 0] * X + B[0, 1] * Y + B[0, 2] + f[..., 0]).astype(np.float32),
+            (B[1, 0] * X + B[1, 1] * Y + B[1, 2] + f[..., 1]).astype(np.float32))
+
+
 def charger(travail, ident):
     fs = sorted(pathlib.Path(travail).glob(f"{ident}_*.npy"), key=lambda f: int(f.stem.rsplit("_", 1)[1]))
     clips = [np.load(f)[DEBUT:-FIN] for f in fs]
@@ -91,37 +102,64 @@ def charger(travail, ident):
         vivant = ((0, CIEL_FIXE[ident][0]), *vivant)
     ps = [poses(c, ref, vivant) for c in clips]
 
-    def cartes(k, i, zoom, l, h_):
-        """Pour chaque pixel de sortie, où lire dans l'image du clip."""
+    def grille(zoom, l, h_):
+        """Position, dans la référence, de chaque pixel de sortie."""
         ech = L / w * zoom
         x = ((np.arange(l) + .5) * L / l - L / 2) / ech + w / 2
         y = ((np.arange(h_) + .5) * H / h_ - H / 2) / ech + h / 2
-        X, Y = np.meshgrid(x.astype(np.float32), y.astype(np.float32))
-        B, c = ps[k][0][i], ps[k][1][i]
-        f = cv2.remap(c, X * ((GRILLE[0] - 1) / (w - 1)), Y * ((GRILLE[1] - 1) / (h - 1)), cv2.INTER_LINEAR,
-                      borderMode=cv2.BORDER_REPLICATE)
-        return ((B[0, 0] * X + B[0, 1] * Y + B[0, 2] + f[..., 0]).astype(np.float32),
-                (B[1, 0] * X + B[1, 1] * Y + B[1, 2] + f[..., 1]).astype(np.float32))
+        return np.meshgrid(x.astype(np.float32), y.astype(np.float32))
 
     # plus petit zoom pour lequel aucun bord vide n'apparaît
     for zoom in np.arange(1.02, 1.2, .01):
         vide = 0
         for k, c in enumerate(clips):
             for i in range(0, len(c), 4):
-                X, Y = cartes(k, i, zoom, 48, 27)
+                X, Y = lire(ps[k], i, *grille(zoom, 48, 27), w, h)
                 vide = max(vide, -X.min(), X.max() - w + 1, -Y.min(), Y.max() - h + 1)
         if vide < 1.5:
             break
     print(f"{ident} : zoom {zoom:.2f}, bord vide {vide:.1f} px, correction locale max "
           f"{max(np.abs(p[1]).max() for p in ps):.1f} px", flush=True)
-    return clips, lambda k, i: cartes(k, i, zoom, L, H)
+    G = grille(zoom, L, H)
+    return clips, ps, G
 
 
-def main(travail, ident, sortie, secondes=60):
-    clips, cartes = charger(travail, ident)
+def plaque(travail, ident, sortie):
+    """Décor sans les flammes : centile bas de toutes les images recalées. À passer ensuite dans detail4k.py."""
+    clips, ps, _ = charger(travail, ident)
+    h, w = clips[0].shape[1:3]
+    X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    pile = np.stack([cv2.remap(c[i], *lire(p, i, X, Y, w, h), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+                     for c, p in zip(clips, ps) for i in range(0, len(c), 3 * len(clips))])
+    cv2.imwrite(sortie, np.percentile(pile, 25, axis=0).astype(np.uint8)[..., ::-1])
+
+
+def matiere(fichier, G, w, h):
+    """Détails fins du décor 4K, en rapport autour de 1 : multipliés par l'image, ils gardent la lumière du feu."""
+    d = cv2.cvtColor(cv2.imread(fichier), cv2.COLOR_BGR2RGB)
+    e = d.shape[1] / w
+    d = cv2.remap(d, (G[0] + .5) * e - .5, (G[1] + .5) * d.shape[0] / h - .5, cv2.INTER_LANCZOS4,
+                  borderMode=cv2.BORDER_REPLICATE).astype(np.float32).mean(-1)
+    return np.clip((d + 10) / (cv2.GaussianBlur(d, (0, 0), 1.3 * L / w) + 10), .45, 2.2)[..., None]
+
+
+def main(travail, ident, sortie, secondes=60, decor4k=None):
+    global L, H
+    if decor4k:
+        L, H = 3840, 2160
+    clips, ps, G = charger(travail, ident)
+    h, w = clips[0].shape[1:3]
+    grain = matiere(decor4k, G, w, h) if decor4k else None
 
     def image(k, i):
-        return cv2.remap(clips[k][i], *cartes(k, i), cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        im = cv2.remap(clips[k][i], *lire(ps[k], i, *G, w, h), cv2.INTER_LANCZOS4,
+                       borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        if grain is None:
+            return im
+        # pas de matière de brique à travers les flammes (jaunes ou blanches ; les braises, rouges, la gardent)
+        petit = cv2.resize(im[..., 1], (L // 4, H // 4), interpolation=cv2.INTER_AREA)
+        flamme = cv2.resize(cv2.GaussianBlur(np.clip((petit - 70) / 70, 0, 1), (0, 0), 2), (L, H))[..., None]
+        return im * (flamme + (1 - flamme) * grain)
 
     fige = None
     if ident in CIEL_FIXE:
@@ -149,7 +187,7 @@ def main(travail, ident, sortie, secondes=60):
     while sum(len(clips[k]) - FONDU for k in ordre) < max(total, secondes * IPS) or (len(clips) > 1 and ordre[-1] == 0):
         ordre.append(rng.choice([k for k in range(len(clips)) if k != ordre[-1]] or [0]))
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{L}x{H}", "-r", str(IPS),
-                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "5M", "-bufsize", "10M",
+                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "10M" if decor4k else "5M", "-bufsize", "20M" if decor4k else "10M",
                            "-g", "48", "-vf", "scale=out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709",
                            "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", sortie],
                           stdin=subprocess.PIPE)
@@ -163,7 +201,7 @@ def main(travail, ident, sortie, secondes=60):
             if fige is not None:
                 f = fige(im)
                 im = im * (1 - f) + ciel * f
-            im += .4 * (im - cv2.GaussianBlur(im, (0, 0), 1.6))
+            im += .4 * (im - cv2.GaussianBlur(im, (0, 0), 1.6 * L / 1920))
             ff.stdin.write(np.clip(im, 0, 255).astype(np.uint8).tobytes())
     ff.stdin.close()
     if ff.wait():
@@ -171,4 +209,7 @@ def main(travail, ident, sortie, secondes=60):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4], *map(int, sys.argv[4:]))
+    if sys.argv[1] == "plaque":
+        plaque(*sys.argv[2:5])
+    else:
+        main(*sys.argv[1:4], int(sys.argv[4]) if len(sys.argv) > 4 else 60, *sys.argv[5:6])

@@ -14,8 +14,8 @@ modele, entree, sortie, *force = sys.argv[1:]
 force = float(force[0]) if force else .3
 L, H, TL, TH = 3840, 2192, 1344, 1024
 TEXTE = ("RAW macro photo inside a dark red brick fireplace, rough old brick and mortar texture, cracked charred black bark, "
-         "white ash, glowing red embers, crisp translucent yellow flames, extremely detailed, sharp focus, realistic, 8k")
-NEG = "people, text, watermark, cartoon, painting, 3d render, extra logs, smooth plastic, blurry, noise"
+         "white ash, glowing red embers, extremely detailed, sharp focus, realistic, 8k")
+NEG = "flames, people, text, watermark, cartoon, painting, 3d render, extra logs, smooth plastic, blurry, noise"
 p = StableDiffusionXLImg2ImgPipeline.from_single_file(modele, torch_dtype=torch.bfloat16)
 p.scheduler = DPMSolverMultistepScheduler.from_config(p.scheduler.config, algorithm_type="sde-dpmsolver++",
                                                       use_karras_sigmas=True, timestep_spacing="trailing")
